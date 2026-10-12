@@ -1,0 +1,145 @@
+{
+  "scope": "development_only_32_frozen_rows_no_labels",
+  "current_seconds": 5.876062600000296,
+  "combined_seconds": 35.59635230002459,
+  "combined_repeat_seconds": 0.5634338000090793,
+  "measured_speedup_current_over_combined": 0.16507485234649272,
+  "current_vs_combined": {
+    "rows": 32,
+    "properties_compared": 1600,
+    "mismatch_count": 20,
+    "mismatch_examples": [
+      {
+        "sample_id": "2018:6933:-10012500:3882500:2018-05-01",
+        "feature": "elevation",
+        "current": 974,
+        "combined": 978
+      },
+      {
+        "sample_id": "2018:6933:-10012500:3882500:2018-05-01",
+        "feature": "slope",
+        "current": 0.32048639533387024,
+        "combined": 0.3986616602413573
+      },
+      {
+        "sample_id": "2018:6933:-10012500:3882500:2018-05-01",
+        "feature": "smap_sm_rootzone_mean_1d",
+        "current": 0.08938440680503845,
+        "combined": 0.09149011969566345
+      },
+      {
+        "sample_id": "2018:6933:-10012500:3882500:2018-05-01",
+        "feature": "smap_sm_rootzone_mean_30d",
+        "current": 0.09273862093687057,
+        "combined": 0.09496475011110306
+      },
+      {
+        "sample_id": "2018:6933:-10012500:3882500:2018-05-01",
+        "feature": "smap_sm_rootzone_mean_7d",
+        "current": 0.09024837613105774,
+        "combined": 0.09243038296699524
+      },
+      {
+        "sample_id": "2018:6933:-10012500:3882500:2018-05-01",
+        "feature": "smap_sm_surface_mean_1d",
+        "current": 0.043202511966228485,
+        "combined": 0.04042922705411911
+      },
+      {
+        "sample_id": "2018:6933:-10012500:3882500:2018-05-01",
+        "feature": "smap_sm_surface_mean_30d",
+        "current": 0.044007886201143265,
+        "combined": 0.04461340606212616
+      },
+      {
+        "sample_id": "2018:6933:-10012500:3882500:2018-05-01",
+        "feature": "smap_sm_surface_mean_7d",
+        "current": 0.04462684690952301,
+        "combined": 0.044135838747024536
+      },
+      {
+        "sample_id": "2018:6933:-10022500:3952500:2018-05-01",
+        "feature": "elevation",
+        "current": 1091,
+        "combined": 1090
+      },
+      {
+        "sample_id": "2018:6933:-10022500:3952500:2018-05-01",
+        "feature": "modis_landcover_lag2",
+        "current": 7,
+        "combined": 10
+      },
+      {
+        "sample_id": "2018:6933:-10022500:3952500:2018-05-01",
+        "feature": "slope",
+        "current": 0.3830311126140027,
+        "combined": 0.46584372955882253
+      },
+      {
+        "sample_id": "2018:6933:-10027500:4292500:2018-05-01",
+        "feature": "elevation",
+        "current": 1661,
+        "combined": 1650
+      },
+      {
+        "sample_id": "2018:6933:-10027500:4292500:2018-05-01",
+        "feature": "slope",
+        "current": 0.7535703307870223,
+        "combined": 0.7016765918940987
+      },
+      {
+        "sample_id": "2018:6933:-10047500:5312500:2018-05-01",
+        "feature": "elevation",
+        "current": 952,
+        "combined": 933
+      },
+      {
+        "sample_id": "2018:6933:-10047500:5312500:2018-05-01",
+        "feature": "slope",
+        "current": 2.119367298178634,
+        "combined": 1.376948356628418
+      },
+      {
+        "sample_id": "2018:6933:-10057500:4177500:2018-05-01",
+        "feature": "elevation",
+        "current": 1465,
+        "combined": 1502
+      },
+      {
+        "sample_id": "2018:6933:-10057500:4177500:2018-05-01",
+        "feature": "slope",
+        "current": 3.01188533160376,
+        "combined": 0.8392468697881038
+      },
+      {
+        "sample_id": "2018:6933:-10057500:4687500:2018-05-01",
+        "feature": "elevation",
+        "current": 1545,
+        "combined": 1546
+      },
+      {
+        "sample_id": "2018:6933:-10057500:4687500:2018-05-01",
+        "feature": "slope",
+        "current": 0.26085502414476813,
+        "combined": 0.2336585997353558
+      },
+      {
+        "sample_id": "2018:6933:-10057500:5002500:2018-05-01",
+        "feature": "elevation",
+        "current": 1297,
+        "combined": 1292
+      }
+    ],
+    "semantics_equal": false
+  },
+  "combined_repeat_determinism": {
+    "rows": 32,
+    "properties_compared": 1600,
+    "mismatch_count": 0,
+    "mismatch_examples": [],
+    "semantics_equal": true
+  },
+  "deadline_ms": 120000,
+  "retries": 0,
+  "interpretation": "A speedup is actionable only when semantics_equal and repeat determinism are true; network/cache variance remains."
+}

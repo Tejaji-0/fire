@@ -1,0 +1,104 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Onset research demo",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"serve_onset_demo.py",
+				"--port",
+				"8876"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Validate ISEF release",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-m",
+				"unittest",
+				"discover",
+				"-s",
+				"tests",
+				"-p",
+				"test_*.py",
+				"-v"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Build ISEF paper and manifest",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-m",
+				"scripts.build_isef_release"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Extract event-matched EMIT cells",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-u",
+				"-m",
+				"data.pipeline.extract_event_first_emit"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Finish event-first research model",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-u",
+				"-m",
+				"scripts.finish_event_first_study"
+			],
+			"dependsOn": [
+				"Extract event-matched EMIT cells"
+			],
+			"dependsOrder": "sequence",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Evaluate independent South Africa holdout",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-u",
+				"-B",
+				"-m",
+				"scripts.run_independent_holdout",
+				"--resume"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Resume independent South Africa holdout",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-u",
+				"-B",
+				"-m",
+				"scripts.resume_independent_holdout"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		}
+	]
+}

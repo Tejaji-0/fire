@@ -216,3 +216,72 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local remote-sensing data, model checkpoints, and rendered experiment outputs.
+lightning_logs/
+data/
+real_data_export/
+*.ckpt
+*.pth
+isef_final_performance_metrics.csv
+isef_visualization_dashboard.png
+file.png
+real_data_export/*.csv
+real_data_export/*.json
+real_data_export/*.md
+real_data_export/*.html
+real_data_export/*.png
+real_data_export/operational_threshold_sweep.csv
+real_data_export/operational_calibration_manifest.json
+real_data_export/deployment_readiness.json
+real_data_export/deployment_dataset_validation.json
+real_data_export/operational_inference/
+model_test_runs/
+model_test_uploads/
+
+# Retain reproducible pipeline source and canonical ISEF artifacts.
+!data/
+data/*
+!data/__init__.py
+!data/pipeline/
+!data/pipeline/*.py
+!artifacts/
+!artifacts/models/
+!artifacts/models/*.ckpt
+!artifacts/*.json
+!artifacts/*.png
+
+# Canonical event-first release evidence; model binaries are release assets.
+artifacts/**/*.joblib
+artifacts/**/*.cbm
+artifacts/**/training/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.partial
+!artifacts/event_first_onset/evaluation.json
+!artifacts/event_first_onset/feasibility.json
+!artifacts/event_first_onset/production_readiness.json
+!artifacts/event_first_onset/test_predictions.csv
+!artifacts/event_first_onset/test_label_exclusions.json
+!artifacts/event_first_onset/poster.pdf
+!artifacts/event_first_onset/poster.png
+
+# Git LFS canonical release payload. Raw archives remain excluded above.
+!artifacts/event_first_onset/
+!artifacts/event_first_onset/**
+!artifacts/final_optimization_v1/
+!artifacts/final_optimization_v1/**
+!artifacts/final_optimization_v2/
+!artifacts/final_optimization_v2/**
+!artifacts/independent_holdout_v1/
+!artifacts/independent_holdout_v1/**
+!data/processed/
+data/processed/*
+!data/processed/event_first_onset/
+!data/processed/event_first_onset/**
+!data/processed/emit_onset/
+!data/processed/emit_onset/**
+!data/processed/independent_holdout_v1/
+!data/processed/independent_holdout_v1/**

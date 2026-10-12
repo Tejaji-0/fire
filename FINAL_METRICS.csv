@@ -1,0 +1,2 @@
+acceptance_status,achieved_90_90,selected_candidate,evaluation_split,independent_test,rows,positive_support,negative_support,acquisition_date_groups,precision,recall,accuracy,f1,average_precision,roc_auc,brier_score,threshold,tn,fp,fn,tp,checkpoint_sha256
+NOT_ACCEPTED,False,summary_hgb,independent_south_africa_2024,True,6496,25,6471,61,0.0038117335101093804,0.92,0.07435344827586207,0.007592011883149035,0.002967111135881507,0.36849327770050994,0.15053496131065505,0.15419298718664945,460,6011,2,23,1971062f99cb98a6c32f1ad3487adee4fb93f70eb8f1ed9ea45083394a5f2d02

@@ -1,0 +1,144 @@
+{
+  "experiment_id": "final_optimization_v2",
+  "amendment": {
+    "reason": "v1 was invalidated because image_age_days was present for every positive and missing for every control",
+    "change": "derive image_age_days uniformly as issue timestamp minus acquisition timestamp for every row",
+    "candidates_splits_seed_and_selection_unchanged": true
+  },
+  "scientific_scope": {
+    "target": "canonical_event_first_onset",
+    "forecast_horizon_days": 7,
+    "rows_or_labels_may_change": false,
+    "development_split": "train",
+    "reused_validation_split": "validation",
+    "inspected_test_split": "test",
+    "score_new_candidates_on_test": false
+  },
+  "seed": 42,
+  "cross_validation": {
+    "class": "StratifiedGroupKFold",
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42,
+    "group_column": "split_group",
+    "minimum_positive_checks": 10
+  },
+  "features": {
+    "weather": [
+      "temperature_2m",
+      "dewpoint_temperature_2m",
+      "u_component_of_wind_10m",
+      "v_component_of_wind_10m",
+      "volumetric_soil_water_layer_1",
+      "precipitation_30d"
+    ],
+    "numeric_context": [
+      "clear_fraction",
+      "vegetation_fraction",
+      "image_age_days",
+      "issue_date_sin",
+      "issue_date_cos",
+      "acquisition_date_sin",
+      "acquisition_date_cos"
+    ],
+    "categorical_context": [
+      "region"
+    ],
+    "spectral_source": "artifacts/event_first_onset/combined/preprocessing.joblib:transformers_.spectra.columns",
+    "spectral_expected_count": 188,
+    "spectral_summary": [
+      "spectral_mean",
+      "spectral_std",
+      "spectral_min",
+      "spectral_max",
+      "spectral_q10",
+      "spectral_q25",
+      "spectral_q50",
+      "spectral_q75",
+      "spectral_q90",
+      "spectral_slope"
+    ],
+    "forbidden_exact": [
+      "label",
+      "event_id",
+      "observed_onset_date",
+      "lead_days",
+      "split",
+      "split_group",
+      "sample_id",
+      "granule_id",
+      "match_status",
+      "sampling_role"
+    ],
+    "forbidden_patterns": [
+      "outcome",
+      "eligibility"
+    ],
+    "geospatial_predictors_allowed": false,
+    "scene_identifier_predictor_allowed": false
+  },
+  "candidates": [
+    {
+      "name": "weather_context_logistic",
+      "feature_set": "weather_context",
+      "estimator": "logistic",
+      "params": {"C": 0.1, "max_iter": 3000, "class_weight": null, "random_state": 42}
+    },
+    {
+      "name": "weather_context_hgb",
+      "feature_set": "weather_context",
+      "estimator": "hgb",
+      "params": {"max_iter": 300, "learning_rate": 0.04, "max_leaf_nodes": 7, "min_samples_leaf": 15, "l2_regularization": 5.0, "early_stopping": false, "random_state": 42}
+    },
+    {
+      "name": "combined_pca_logistic",
+      "feature_set": "combined_pca",
+      "estimator": "logistic",
+      "params": {"C": 0.1, "max_iter": 3000, "class_weight": null, "random_state": 42},
+      "pca": {"n_components": 12, "random_state": 42}
+    },
+    {
+      "name": "combined_pca_hgb",
+      "feature_set": "combined_pca",
+      "estimator": "hgb",
+      "params": {"max_iter": 300, "learning_rate": 0.04, "max_leaf_nodes": 7, "min_samples_leaf": 15, "l2_regularization": 5.0, "early_stopping": false, "random_state": 42},
+      "pca": {"n_components": 12, "random_state": 42}
+    },
+    {
+      "name": "combined_pca_extra_trees",
+      "feature_set": "combined_pca",
+      "estimator": "extra_trees",
+      "params": {"n_estimators": 800, "min_samples_leaf": 5, "max_features": "sqrt", "class_weight": null, "n_jobs": 8, "random_state": 42},
+      "pca": {"n_components": 12, "random_state": 42}
+    },
+    {
+      "name": "summary_hgb",
+      "feature_set": "summary",
+      "estimator": "hgb",
+      "params": {"max_iter": 300, "learning_rate": 0.04, "max_leaf_nodes": 7, "min_samples_leaf": 15, "l2_regularization": 5.0, "early_stopping": false, "random_state": 42}
+    }
+  ],
+  "optional_ensemble_included": false,
+  "selection": {
+    "lexicographic": ["joint90", "best_recall_at_precision90", "best_precision_at_recall90", "average_precision"],
+    "final_tie_breaker": "candidate_order",
+    "threshold_terminal_endpoint_excluded": true,
+    "threshold_if_joint90": ["maximum_recall", "maximum_precision", "highest_threshold"],
+    "threshold_fallback": ["precision_at_recall_at_least_0.90", "recall", "highest_threshold"],
+    "fail_without_recall_0.90": true
+  },
+  "calibration": {
+    "methods": ["raw", "sigmoid", "isotonic"],
+    "sigmoid_C": 1.0,
+    "isotonic_out_of_bounds": "clip",
+    "ece_bins": 10,
+    "may_change_selection_or_threshold": false
+  },
+  "validation": {
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 42,
+    "bootstrap_unit": "split_group",
+    "confidence_level": 0.95,
+    "independent_acceptance": false
+  }
+}
