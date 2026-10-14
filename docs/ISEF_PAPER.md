@@ -1,6 +1,6 @@
-# Event-First Hyperspectral Vegetation-Fire Onset Prediction
+# Event-First Hyperspectral Vegetation-Fire Prediction and Onset Identifiability
 
-**ISEF research paper — research-only retrospective study**
+ISEF research paper — research-only retrospective study
 
 **Student:** Sri Narayana Tejaji Panda
 
@@ -14,11 +14,11 @@
 
 ## Abstract
 
-This study tested whether measured hyperspectral reflectance from NASA's Earth Surface Mineral Dust Source Investigation (EMIT), together with pre-date weather, could improve seven-day prediction of newly observed vegetation-fire onset in approximately 5 km cells. An event-first workflow first identified qualifying fire observations from NASA FIRMS, enforced a 30-day detection-free target neighborhood, then searched for EMIT imagery acquired before forecast time. Each retained positive was paired with two quality-passing controls from the same EMIT scene and forecast date. Weather-only, hyperspectral-only, combined, and random-forest models were compared using train-only preprocessing and validation-selected thresholds. The future-year test sample contained 810 cell-dates but only nine positives. Weather-only average precision was 0.0279, hyperspectral-only was 0.0212, combined was 0.0250, and random forest was 0.0157. The combined model reached 100% recall but only 2.02% precision and a 54.56% false-positive rate. The constant-score average-precision baseline was 0.0111. Therefore, this selected sample did not demonstrate a general hyperspectral benefit or an operationally useful alert model. The negative result is retained because it identifies sampling, label, calibration, and observation-availability requirements for future studies.
+This study tested whether measured NASA EMIT hyperspectral reflectance and pre-date weather could predict a qualifying NASA FIRMS vegetation-fire detection within seven days in approximately 5 km cells. The canonical future-year test contained 810 cell-dates but only nine positives; weather-only average precision was 0.0279, compared with 0.0212 for hyperspectral-only and 0.0250 for combined features. A later preregistered chronological sensitivity used 170 common positive anchors and buffered controls. Its development-selected combined PCA logistic model reached 35.56% precision and 82.76% recall (29 TN, 87 FP, 10 FN, 48 TP) on 58 October-onward positive events across 39 dependency groups, still far below simultaneous 90% precision and recall. A separate local-only model used WFIGS wildfire incident discoveries and 529,943 natural-prevalence western-US opportunities. Temporal OOF selected regularized logistic regression before one-time 2023 scoring; it reached 0.564% precision and 87.65% recall (49,115 TN, 38,763 FP, 31 FN, 220 TP; prevalence 0.285%). A forensic audit showed that the original FIRMS target is a date-level vegetation-fire detection, not verified wildfire ignition, while WFIGS discovery is also not ignition time. Natural-prevalence Dataset V2 weather/fuel extraction stopped at 94,008/600,000 rows after Earth Engine quota exhaustion. No candidate contained a simultaneous 90% precision/90% recall threshold. The project therefore produced reproducible negative results and a specific data requirement, not an operational predictor.
 
 ## 1. Research Question
 
-Does genuine pre-forecast EMIT hyperspectral reflectance improve discrimination of seven-day observed vegetation-fire onset over weather alone on selected 5 km cells?
+Does genuine pre-forecast EMIT hyperspectral reflectance improve discrimination of seven-day observed vegetation-fire detection over weather alone, and can the available labels support a defensible new-wildfire-onset claim?
 
 ## 2. Hypothesis
 
@@ -71,6 +71,20 @@ Weather and spectra used median imputation and scaling fit on training data only
 
 Average precision was the principal ranking metric because positives were rare in the test sample. Precision, recall, false-positive rate, Brier score, PR curves, support counts, and the constant-score prevalence baseline were retained. The test set was evaluated once in the canonical experiment.
 
+### 6.7 Chronological label sensitivities
+
+Historical canonical artifacts were preserved. A separate buffered-control
+sensitivity removed controls within one grid cell of their anchor or with a
+target-window FIRMS detection in their 3×3 neighborhood. Union dependency groups
+were split chronologically: fit target windows ended by September 30 and outer
+issues began October 1. Five candidates were declared before scoring, and model
+and threshold selection used only rolling chronological OOF predictions.
+
+A second preregistered audit used the frozen selected model and threshold without
+training. Strict onset eligibility required positive lead 1–6 days, 90-day
+radius-2 detection-free history for positives and controls, and complete event
+triplets. A minimum of 20 positive events was required before performance metrics.
+
 ## 7. Results
 
 ### 7.1 Support
@@ -121,15 +135,110 @@ F1 0.759% (TP 23, FP 6,011, FN 2, TN 460). Precision's group-bootstrap 95%
 interval was approximately 0.197%–0.566%. The 100-positive support gate and the
 90/90 gate both failed. This holdout is now sealed against further tuning.
 
+### 7.5 Buffered-control chronological sensitivity
+
+In the common 170-anchor cohort, 95/340 canonical controls had a qualifying
+target-window FIRMS detection in their 3×3 neighborhood. Cleaning this ambiguity
+did not materially improve the preregistered selected model. Combined PCA
+logistic changed from AP 0.4185, precision 0.3456, and recall 0.8103 under the
+canonical definition to AP 0.4111, precision 0.3556, and recall 0.8276 under the
+buffered definition. The AP change was -0.0074 with a paired dependency-group
+bootstrap 95% interval of [-0.0695, 0.0665].
+
+Spectral-only PCA logistic produced the best observed buffered outer trade-off,
+36.30% precision and 91.38% recall (TN 23, FP 93, FN 5, TP 53), but it was not
+selected before outer scoring and was not promoted post hoc. No candidate reached
+90% precision and 90% recall at one threshold.
+
+### 7.6 Onset identifiability and Dataset V2
+
+The local FIRMS index stores a 5 km cell and date but not exact acquisition time
+or physical incident identity. Among 58 frozen outer positives, 13 had zero-day
+lead and 33 had prior radius-2 activity within 90 days; eight failed both tests.
+Only 20 positives passed both strict positive rules, and control-history checks
+left 15 complete triplets across 11 groups. This failed the preregistered minimum
+of 20 events, so strict PR curves, confusion metrics, and uncertainty were
+withheld rather than computed from inadequate support.
+
+Dataset V2 uses WFIGS wildfire incident discoveries and natural sampling, but
+feature extraction stopped after 94,008 sequential 2018 rows because Earth
+Engine quota was exhausted. Hashes and resume state were verified; the partial
+slice was never used for model development.
+
+### 7.7 Frozen 90/90 threshold feasibility
+
+An independent no-training gate recomputed full PR curves from all authorized
+rolling chronological OOF scores. No candidate had a threshold with precision
+and recall both at least 90%. Across predeclared candidates, the highest OOF
+precision while retaining recall at least 90% was 36.62% at 92.86% recall. The
+highest OOF recall while retaining precision at least 90% was 10.71% at 100%
+precision. Thus calibration or threshold adjustment cannot create the missing
+ranking information.
+
+### 7.8 Local actual-wildfire discovery model
+
+To avoid Earth Engine, an isolated local experiment acquired WFIGS history for
+2015–2017 and combined it with verified 2018–2023 development incidents. Causal
+features included prior incident counts ending before the quiet-history window,
+calendar harmonics, location, and state. The complete cohort contained 529,943
+quiet-history opportunities and 1,419 positives. Temporal OOF checks used 2021
+and 2022; candidate and threshold were frozen before one-time 2023 scoring.
+
+The selected regularized logistic model evaluated on 88,129 2023 opportunities
+with 251 positives and 275 unique incident IDs. At threshold 0.00163718, it
+produced TN 49,115, FP 38,763, FN 31, and TP 220: precision 0.564%, recall
+87.65%, AP 0.01233, and ROC AUC 0.8066 at 0.285% prevalence. Spatial-block
+bootstrap intervals were 0.491%–0.641% precision and 83.17%–92.05% recall.
+Balanced logistic and HGB reached 92.03% recall but only 0.560% and 0.551%
+precision. No local candidate had a simultaneous 90/90 threshold.
+
+### 7.9 Local weather augmentation
+
+NASA POWER daily weather was downloaded locally for 355 100-km blocks without
+Earth Engine. Temperature, precipitation, wind, and humidity features used
+1/3/7/30-day windows ending at issue−2 days. Four rolling temporal checks covered
+2020–2023; no new outer or acceptance evaluation was performed.
+
+Weather HGB improved pooled temporal-OOF AP from 0.01252 to 0.01516 (21.1%),
+below the preregistered 50% material-improvement criterion. At the high-recall
+threshold, precision was 0.524% and recall 90.04% (TN 181,947, FP 168,124, FN
+98, TP 886). Best precision at recall at least 70% was 0.835%; no candidate
+reached 70/70 or 90/90.
+
+### 7.10 Local terrain augmentation
+
+OpenTopography SRTMGL3 provided elevation, slope, aspect, and roughness for all
+123,962 frozen cells. Added to identical WFIGS+weather rolling OOF rows, terrain
+increased HGB AP from 0.01381 to 0.01385 (0.28%). High-recall precision was
+0.538%, and precision at recall at least 70% was 0.824%. No 70/70 or 90/90
+threshold existed, and no outer or acceptance evaluation was performed.
+
 ## 8. Discussion
 
 The combined model's perfect recall does not imply useful forecasting: approximately 98% of its positive predictions were false positives at the validation-selected threshold. The event-matched training/validation sample had one positive per two controls, whereas test prevalence was 1.11%. Thresholds learned under enriched prevalence therefore did not transfer as calibrated operational thresholds.
 
 The result does not prove that imaging spectroscopy can never help fire-onset research. It shows that this EMIT overlap, target definition, feature summary, and sample size did not establish a benefit. Sparse positive support, selected regional coverage, uncertain observation opportunity, heterogeneous agricultural/prescribed fires, and proxy incident grouping all limit inference.
 
+The strongest remaining bottleneck is outcome identifiability. The current target
+is future observed vegetation-fire activity after a finite quiet interval, not a
+verified ignition. The buffered experiment showed that nearby-control
+contamination was real but not dominant. The strict-history experiment could not
+estimate performance because adequate complete event support disappeared.
+The full threshold-feasibility calculation independently confirms that no saved
+candidate ranking approaches the simultaneous 90/90 gate.
+The complete local WFIGS experiment further shows that historical recurrence and
+calendar/location context improve ranking above prevalence but cannot control
+false positives. Missing weather, fuel, terrain, observation, and ignition-cause
+information is therefore an empirical feature limitation, not only a threshold
+or class-weight problem.
+Coarse pre-issue weather produced a measurable but insufficient gain, narrowing
+the remaining need to finer fuel, terrain, ignition, and observation evidence.
+Static terrain produced almost no incremental gain, leaving fuel/ignition and
+label/observation information as the highest-value missing evidence.
+
 ## 9. Conclusion
 
-The experiment successfully built a leakage-aware, genuine-hyperspectral comparison and produced a reproducible negative result. It did not produce an operational fire-warning system, meet 80% precision/80% recall, or establish worldwide validity. Independent evaluation confirmed severe false-positive transfer under natural prevalence. Future work should reserve another representative untouched test before development, model satellite observation opportunity, obtain incident-level labels, verify issue-time data availability, and collect substantially more independent positive events.
+The experiment successfully built leakage-aware hyperspectral and local wildfire-discovery comparisons and produced reproducible negative results. It did not produce an operational fire-warning system, achieve 90% precision and 90% recall at one frozen threshold, or establish worldwide validity. The strongest preselected event-enriched chronological result was 35.56% precision and 82.76% recall, but the more deployment-relevant local WFIGS model reached only 0.564% precision and 87.65% recall. Independent evaluation and natural-prevalence modeling both confirmed severe false-positive failure, while strict onset eligibility lacked adequate support. Future work requires ignition/discovery labels with observation history, weather/fuel/terrain and ignition-source predictors available at issue time, a completed multi-year cohort, and an untouched acceptance set frozen before model development.
 
 ## 10. Risk, Safety, and Ethics
 
@@ -143,6 +252,10 @@ This retrospective software study did not involve human participants, vertebrate
 - Sealed model cohort, predictions, metrics, checksums, and models: `artifacts/event_first_onset`.
 - Executable notebooks: `notebooks/01_isef_release_workflow.ipynb` and `notebooks/02_results_and_figures.ipynb`.
 - Tests: focused `unittest` suite and browser validation.
+- Final chronological sensitivity: `artifacts/buffered_control_sensitivity_v1`.
+- Frozen no-training onset audit: `artifacts/onset_identifiability_sensitivity_v1`.
+- Natural-prevalence protocol and signed partial checkpoints: `config/dataset_v2.json` and `data/processed/dataset_v2` (not included in the minimal submission package).
+- Complete local-only wildfire-discovery model: `artifacts/local_history_model_v1`.
 
 ## 12. Limitations
 
@@ -153,6 +266,10 @@ This retrospective software study did not involve human participants, vertebrate
 - Test geography and EMIT coverage are not worldwide representative.
 - Reanalysis and retrieval timestamps do not prove operational availability.
 - The selected test has already been inspected and cannot be reused as a new acceptance set.
+- Event-first issue dates are outcome-anchored and include zero-day lead.
+- Exact FIRMS acquisition time and physical incident identity are unavailable in the local label index.
+- Strict onset sensitivity retained only 15 complete triplets, below its support gate.
+- Dataset V2 is incomplete and Earth Engine quota must be restored before unchanged checkpoint resume.
 
 ## References
 

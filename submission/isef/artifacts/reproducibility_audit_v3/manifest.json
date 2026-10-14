@@ -1,0 +1,9 @@
+{
+  "acceptance_evaluated": false,
+  "files": {
+    "audit.json": "f76f09e768a6474fcd26f252aba8ec27f646f177fc3ae818caf02751c66e3195",
+    "bootstrap_reproduction.csv": "04ed4fd7ff40f13cd5c135f090cb387d460d79221264889c72d733f2331b590a",
+    "metric_reproduction.csv": "99204229ed0523149b4bdf9f90841ed652a817b1b3b729837d66469461f1981f"
+  },
+  "models_trained": false
+}

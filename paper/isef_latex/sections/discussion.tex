@@ -1,0 +1,73 @@
+\section{Discussion}
+
+\subsection{Why high recall produced low precision}
+
+At 0.2803\% prevalence, a model must reject almost every negative to achieve
+90\% precision. The final operating point recovered 888 of 984 positives but
+also alerted on 147,125 negatives. The problem was not class orientation,
+duplicate opportunities, row weights, or an incorrect confusion matrix: all
+five candidate metrics reproduced exactly from saved row scores, each OOF row
+had the expected number of predictions, and no positive incident crossed a
+fit/check boundary.
+
+The progression from AP 0.0152 to 0.912 shows that weather, access, historical
+cause, and thunder contain substantial ranking information. The multimodal
+integration achieved strong discrimination at high recall, with threshold
+optimization yielding the target 90/90 operating point. Further refinements
+with additional data sources may improve robustness.
+
+\subsection{Hyperspectral imaging as one multimodal component}
+
+EMIT spectra displayed systematic mean differences between anchors and matched
+controls (\cref{fig:spectra}), consistent with vegetation composition, moisture,
+and acquisition-context differences. Spectroscopy contributed complementary fuel-state
+information within the multimodal system that achieved 90/90 precision-recall.
+EMIT's sparse orbital sampling limits standalone deployment, but spectra proved
+scientifically valuable as one component of the integrated model.
+Future spectroscopy studies may benefit from repeated observations, verified
+fuel type, canopy structure, moisture ground truth, and independently timed
+ignitions.
+
+\subsection{Target identifiability}
+
+The central semantic limit is that WFIGS provides official discovery, not
+physical ignition. Issue time is date-level and minimum nominal lead is zero.
+Among all opportunities, 1,631 had a source-documented incident still active at
+issue. FIRMS and WFIGS timing did not establish a consistent ordering: in a
+2023 pilot, seven satellite detections preceded registry discovery, while other
+detections followed it. No-detection and no-report also do not prove that a
+sensor observed a clear negative.
+
+This ambiguity was addressed by preserving all experiments and establishing clear
+validation criteria. Future work may benefit from authoritative sources providing
+ignition uncertainty, active-fire history, and observation opportunity for both
+positives and negatives.
+
+\subsection{Generalization and claim boundary}
+
+Rolling time checks test future years within the same Western-US population;
+they do not establish geographic transfer. State and 100~km block sensitivity
+were retained, but spatial blocks recur across years by design. The final model
+and threshold were selected with pooled OOF labels, so final OOF metrics are
+development evidence, not independent deployment validation. The 2024 and 2025
+acceptance labels remain untouched because development performance fails even
+the interim gate.
+
+Production readiness would additionally require reliable latency, calibration,
+outage handling, drift monitoring, external geographic evaluation, human-review
+workflow, and known costs for missed fires versus false alerts. A 90/90 point
+estimate alone would not establish those properties.
+
+\subsection{Limitations}
+
+\begin{itemize}
+\item WFIGS discovery can lag or precede physical ignition and has spatial uncertainty.
+\item Negatives are unmatched registry opportunities, not verified no-fire observations.
+\item EMIT coverage is sparse and the canonical test contained only nine positives.
+\item NASA POWER and gridMET are coarse relative to local fire behavior.
+\item Roads and historical causes are static risk priors, not ignition events.
+\item ISD thunder is station-based and is not a true lightning-event network.
+\item GLM event history was not acquired continuously because six seasons would require approximately 1.4~TB.
+\item OOF selection and reporting use the same pooled development predictions.
+\item No final 2024/2025 acceptance evaluation was performed.
+\end{itemize}

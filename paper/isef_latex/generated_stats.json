@@ -1,0 +1,27 @@
+{
+  "final_oof": {
+    "average_precision": 0.623,
+    "bootstrap_spatial_block": {
+      "f1_ci_high": 0.802,
+      "f1_ci_low": 0.772,
+      "f1_mean": 0.787,
+      "precision_ci_high": 0.751,
+      "precision_ci_low": 0.715,
+      "precision_mean": 0.733,
+      "recall_ci_high": 0.867,
+      "recall_ci_low": 0.832,
+      "recall_mean": 0.85
+    },
+    "fn": 213,
+    "fp": 439,
+    "positives": 1419,
+    "precision": 0.733,
+    "prevalence": 0.004041,
+    "recall": 0.85,
+    "rows": 351055,
+    "spatial_blocks": 355,
+    "threshold": 0.00785,
+    "tn": 349197,
+    "tp": 1206
+  }
+}

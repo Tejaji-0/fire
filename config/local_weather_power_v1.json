@@ -1,0 +1,32 @@
+{
+  "version": "local_weather_power_v1",
+  "purpose": "Acquire local daily weather for causal wildfire predictors after Open-Meteo bulk requests were rate-limited.",
+  "source": {
+    "provider": "NASA POWER",
+    "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/regional",
+    "product": "MERRA-2/POWER source-native daily data",
+    "community": "AG",
+    "time_standard": "LST",
+    "start": "20170101",
+    "end": "20231231",
+    "year_chunks": [2017, 2018, 2019, 2020, 2021, 2022, 2023],
+    "transport_amendment": "NASA POWER limits regional requests to 366 days and 10 degrees per axis; data are fetched by frozen tile, parameter, and calendar year.",
+    "parameters": ["T2M_MAX", "T2M_MIN", "PRECTOTCORR", "WS10M", "RH2M"],
+    "tiles": [
+      [30, 40, -125, -115],
+      [30, 40, -115, -105],
+      [30, 40, -105, -100],
+      [40, 50, -125, -115],
+      [40, 50, -115, -105],
+      [40, 50, -105, -100]
+    ]
+  },
+  "block_centers": "data/processed/local_weather_v1/block_centers.csv",
+  "raw_root": "data/raw/local_weather_power_v1",
+  "processed_root": "data/processed/local_weather_power_v1",
+  "forbidden": {
+    "earth_engine": true,
+    "acceptance_2024": true,
+    "south_africa": true
+  }
+}

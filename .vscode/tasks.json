@@ -99,6 +99,47 @@
 			"isBackground": false,
 			"problemMatcher": [],
 			"group": "test"
+		},
+		{
+			"label": "Extract Dataset V2 development features",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-u",
+				"-B",
+				"-m",
+				"scripts.build_dataset_v2",
+				"--extract-features",
+				"--years",
+				"2018",
+				"2019",
+				"2020",
+				"2021",
+				"2022",
+				"2023",
+				"--resume"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Bounded resume Dataset V2 features",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-u",
+				"-B",
+				"-m",
+				"scripts.resume_dataset_v2_bounded",
+				"--deadline-ms",
+				"120000",
+				"--retries",
+				"2"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
 		}
 	]
 }

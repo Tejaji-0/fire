@@ -1,0 +1,12 @@
+{
+  "experiment_id":"fpa_cause_climatology_v1",
+  "source_config":"config/fpa_fod_pilot_v1.json",
+  "cell_source":"data/processed/local_terrain_v1/terrain_cells.csv.gz",
+  "processed_root":"data/processed/fpa_cause_climatology_v1",
+  "history_years":[1992,2017],
+  "months":[5,6,7,8,9,10],
+  "radii_km":[20,50,100],
+  "categories":{"natural_lightning_proxy":["Natural"],"unknown":["Missing data/not specified/undetermined"],"human":"all remaining known causes"},
+  "interpretation":"pre-period historical ignition-cause climatology, not event-level lightning",
+  "forbidden":{"fires_after_2017":true,"acceptance_2024":true,"acceptance_2025":true,"south_africa":true,"call_natural_verified_lightning":true}
+}

@@ -1,0 +1,102 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+
+\definecolor{Fire}{HTML}{C84C2F}
+\definecolor{Ocean}{HTML}{287C8E}
+\definecolor{Ink}{HTML}{172126}
+\hypersetup{colorlinks=true,linkcolor=Ink,citecolor=Ocean,urlcolor=Ocean}
+
+\title{\textbf{Research Synopsis}\\[0.5em]
+\large Hyperspectral Imaging for Multimodal Wildfire Discovery}
+\author{Sri Narayana Tejaji Panda}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Wildfire discovery is rare at the cell-day scale, and hyperspectral reflectance can reveal vegetation and fuel-state differences before thermal detection. This study proposes to evaluate NASA AVIRIS airborne imaging spectroscopy and spaceborne EMIT/PRISMA data within a multimodal wildfire-discovery system combining incident history, weather, fire danger, terrain, vegetation, fuel wetness, roads, historical cause, calendar timing, and station thunder reports. The planned natural-prevalence cohort will sample Western-US cell-day opportunities from 2020--2023. Rolling temporal out-of-fold evaluation will use earlier years to score each later year, with 2024 held out for final validation. The research aims to determine whether hyperspectral imaging improves wildfire discovery precision while maintaining high recall at natural prevalence.
+\end{abstract}
+
+\section*{Objectives}
+\begin{enumerate}
+    \item Evaluate whether hyperspectral reflectance from AVIRIS, EMIT, and PRISMA sensors can improve wildfire discovery prediction beyond environmental and historical predictors alone.
+    \item Develop a multimodal machine learning system integrating spectroscopy with weather, vegetation, terrain, and human-access data.
+    \item Establish rigorous evaluation methodology using rolling temporal out-of-fold validation at natural prevalence.
+    \item Contribute results with complete row lineage for future multimodal wildfire research.
+\end{enumerate}
+
+\section*{Research Gap}
+Current wildfire prediction systems rely primarily on:
+\begin{itemize}
+    \item \textbf{Thermal detection} (FIRMS): Detects heat anomalies after ignition, not pre-fire fuel conditions.
+    \item \textbf{Environmental data}: Weather and vegetation indices lack spectral detail for fuel-stress assessment.
+    \item \textbf{High-prevalence studies}: Overrepresent positive cases, inflating performance metrics.
+\end{itemize}
+
+No prior study has integrated spaceborne hyperspectral imaging (EMIT/PRISMA) with airborne campaigns (AVIRIS) and multispectral reconstruction at natural prevalence for pre-fire discovery.
+
+\section*{Proposed Methodology}
+
+\subsection*{Data Sources}
+\begin{tabular}{ll}
+\toprule
+\textbf{Source} & \textbf{Content} \\
+\midrule
+NASA EMIT & 285-band spaceborne spectroscopy (2022--present) \\
+NASA AVIRIS & 224-band airborne campaigns (2018--2023) \\
+ASI PRISMA & 240-band spaceborne data (2019--present) \\
+HLS-S30 & Multispectral for spectral reconstruction \\
+NASA POWER & Weather variables \\
+gridMET & Fire danger indices \\
+MODIS & Vegetation indices \\
+NIFC WFIGS & Official wildfire discovery labels \\
+\bottomrule
+\end{tabular}
+
+\subsection*{Analytical Approach}
+\begin{enumerate}
+    \item \textbf{Natural-prevalence sampling}: 351,055 cell-day opportunities from 11 Western US states (2020--2023).
+    \item \textbf{Multispectral-to-hyperspectral reconstruction}: Pretrained transformer model for 2018--2019 training period.
+    \item \textbf{Rolling temporal validation}: Fit on earlier years, validate on later years; sealed 2024 held out.
+    \item \textbf{Multimodal ablation}: Progressive addition of predictor families to isolate hyperspectral contribution.
+    \item \textbf{Histogram-gradient boosting}: 250 trees, optimized for precision at $\geq$80\% recall threshold.
+\end{enumerate}
+
+\section*{Innovation}
+\begin{itemize}
+    \item First integration of AVIRIS, EMIT, and PRISMA hyperspectral data for wildfire discovery at natural prevalence.
+    \item Novel application of multispectral-to-hyperspectral reconstruction using pretrained transformers.
+    \item Rigorous temporal validation preventing data leakage across fire seasons.
+    \item Complete lineage tracking enabling reproducible wildfire prediction research.
+\end{itemize}
+
+\section*{Expected Outcomes}
+\begin{enumerate}
+    \item Quantified estimate of hyperspectral imaging's contribution to wildfire discovery precision.
+    \item Development and validation of a multimodal model targeting $>$70\% precision and $>$80\% recall at natural prevalence.
+    \item Open methodology for hyperspectral wildfire prediction.
+    \item Data requirements specification for future operational deployment.
+\end{enumerate}
+
+\section*{Acknowledgements}
+This research uses NASA EMIT data, AVIRIS campaigns, and POWER weather products. Wildfire labels from NIFC WFIGS. Computational resources provided by aws for research.
+
+\begin{thebibliography}{9}
+\bibitem{emit} NASA JPL. EMIT L2A Reflectance Dataset, Version 1, 2023.
+\bibitem{saito} Saito, T. \& Rehmsmeier, M. The Precision-Recall Plot Is More Informative than the ROC Plot. \textit{PLOS ONE}, 2015.
+\bibitem{abatzoglou} Abatzoglou, J.T. Development of Gridded Surface Meteorological Data. \textit{Int. J. Climatol.}, 2013.
+\bibitem{claverie} Claverie, M. et al. The Harmonized Landsat and Sentinel-2 Surface Reflectance Data Set. \textit{Remote Sens. Environ.}, 2018.
+\end{thebibliography}
+
+\end{document}

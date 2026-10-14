@@ -1,0 +1,17 @@
+{
+  "captured_utc": "2026-10-10T09:03:01+00:00",
+  "completed_rows": 94008,
+  "total_rows": 600000,
+  "completion_fraction": 0.15668,
+  "checkpoints": 340,
+  "latest_checkpoint_utc": "2026-10-10T09:03:00.980345+00:00",
+  "bounded_rows_per_second": 6.9505126047544525,
+  "recent_50_checkpoint_rows_per_second": 6.79403959289335,
+  "eta_hours_at_sustained_rate": 20.35449393615835,
+  "eta_hours_at_recent_rate": 20.823276746083494,
+  "active_processes": [],
+  "stopped": true,
+  "stop_reason": "Earth Engine EECU quota completely exhausted; exact bounded worker and wrapper stopped deliberately",
+  "stopped_process_ids": [58172, 74112],
+  "checkpoint_state_preserved": true
+}

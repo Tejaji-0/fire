@@ -1,0 +1,53 @@
+{
+  "experiment_id": "90_90_evidence_v1",
+  "purpose": "Reproduce the frozen baseline and determine whether any authorized development score ranking contains a simultaneous 90/90 threshold.",
+  "allowed_inputs": {
+    "rolling_oof_predictions": "artifacts/buffered_control_sensitivity_v1/rolling_oof_predictions.csv",
+    "chronological_outer_predictions": "artifacts/buffered_control_sensitivity_v1/chronological_outer_predictions.csv",
+    "selection": "artifacts/buffered_control_sensitivity_v1/selection_frozen_before_outer.json",
+    "evaluation": "artifacts/buffered_control_sensitivity_v1/evaluation.json",
+    "reproduction": "artifacts/buffered_control_sensitivity_v1/reproduction_audit.json",
+    "label_forensic": "artifacts/onset_identifiability_sensitivity_v1/forensic_audit.json",
+    "dataset_v2_progress": "release/runtime_audit_dataset_v2/current_progress.json",
+    "local_history_evaluation": "artifacts/local_history_model_v1/evaluation.json",
+    "local_history_oof_predictions": "artifacts/local_history_model_v1/temporal_oof_predictions.csv",
+    "local_history_outer_predictions": "artifacts/local_history_model_v1/outer_2023_predictions.csv",
+    "local_weather_evaluation": "artifacts/local_weather_power_augmentation_v1/evaluation.json",
+    "local_terrain_evaluation": "artifacts/local_terrain_augmentation_v1/evaluation.json"
+  },
+  "frozen_baseline": {
+    "cohort": "buffered",
+    "candidate": "combined_pca_logistic",
+    "threshold": 0.27465383749812033,
+    "evaluation": "chronological_outer",
+    "minimum_positive_events": 20,
+    "minimum_dependency_groups": 20
+  },
+  "success_gate": {
+    "minimum_precision": 0.90,
+    "minimum_recall": 0.90,
+    "same_threshold": true,
+    "deployment_representative_required": true,
+    "untouched_evaluation_required": true
+  },
+  "curve_analysis": {
+    "recall_constraint": 0.90,
+    "precision_constraint": 0.90,
+    "outer_curves_are_descriptive_only": true,
+    "outer_labels_may_not_change_candidate_or_threshold": true
+  },
+  "ledger": {
+    "timestamp_utc": true,
+    "retain_failed_experiments": true
+  },
+  "forbidden": {
+    "model_training": true,
+    "recalibration": true,
+    "threshold_change": true,
+    "south_africa_reuse": true,
+    "dataset_v2_partial_training": true,
+    "acceptance_access": true
+  },
+  "operationally_ready": false,
+  "acceptance_evaluated": false
+}

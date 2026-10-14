@@ -1,0 +1,15 @@
+{
+  "acceptance_evaluated": false,
+  "files": {
+    "evaluation.json": "981753c2d69ec4c7c8db1d8c60850476ea7642fe324d40e3b863b55132ef8e15",
+    "experiment_config.json": "a77d5047a559b906f0b35de58a87a2f999e2e31c1e50a678f3f066f6162feebf",
+    "forensic_audit.json": "4738bc6a0b5ad583467c637144462911a433b99648cd454d9e77888a14f49ddb",
+    "frozen_prediction_sensitivity.csv": "643a5b11021e55fd599da064d0183721258c6075c1976bbd4c04151e58bc921a",
+    "row_eligibility_audit.csv": "9843445438444dab3aff1b72fb3896da00ce5dfce05dc312084cfcaaf7138046",
+    "support_flow.csv": "1592d2e655f9f6dc8a8440d7a9a7b55b3abc8d9acfb083fdf564240daf18d9b6",
+    "withheld_performance_artifacts.json": "ec486d7b7ca58b387121b6f57b9e81a8129a14c9d274c868768c94044d6f212d"
+  },
+  "models_trained": false,
+  "operationally_ready": false,
+  "threshold_changed": false
+}

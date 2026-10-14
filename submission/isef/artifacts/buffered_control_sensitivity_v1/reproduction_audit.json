@@ -1,0 +1,9 @@
+{
+  "acceptance_evaluated": false,
+  "all_threshold_decisions_reproduce": true,
+  "any_joint_90": false,
+  "cases": 10,
+  "maximum_metric_absolute_difference": 2.7755575615628914e-17,
+  "models_trained": false,
+  "status": "frozen_outer_metrics_reproduced"
+}

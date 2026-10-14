@@ -1,0 +1,20 @@
+{
+  "version": "local_modis_vi_v1",
+  "source": {
+    "provider": "NASA LP DAAC via Earthaccess/CMR",
+    "short_name": "MOD13A2",
+    "version": "061",
+    "resolution": "1 km",
+    "temporal_resolution": "16 day composite",
+    "years": [2017, 2018, 2019, 2020, 2021, 2022, 2023],
+    "allowed_boundary_composite": "2016 day 353 returned by CMR because its 16-day interval overlaps 2017-01-01",
+    "tiles": ["h07v05", "h08v04", "h08v05", "h09v04", "h09v05", "h10v04", "h10v05", "h11v04"],
+    "layers": ["NDVI", "EVI", "red_reflectance", "NIR_reflectance", "blue_reflectance", "MIR_reflectance", "VI_Quality", "pixel_reliability"]
+  },
+  "raw_root": "data/raw/local_modis_vi_v1",
+  "processed_root": "data/processed/local_modis_vi_v1",
+  "predictor_cutoff_days": 2,
+  "maximum_composite_fallbacks": 3,
+  "forbidden": {"years": [2024, 2025], "south_africa": true, "earth_engine": true},
+  "estimated_download_gb": 19.4
+}

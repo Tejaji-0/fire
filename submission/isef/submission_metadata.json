@@ -1,0 +1,45 @@
+{
+  "excluded": [
+    "raw and prepared source-data caches",
+    "Dataset V2 partial feature rows and sealed acceptance labels",
+    "consumed South Africa holdout",
+    "credentials and local Earth Engine state",
+    "unrelated historical checkpoints and generated browser assets"
+  ],
+  "generated_utc": "2026-10-12T07:02:06.541218+00:00",
+  "manual_submission_blockers": [
+    "Unsigned official fair forms are not included.",
+    "School, mentor, fair/category, and project-date placeholders require student completion.",
+    "Affiliated-fair SRC must determine applicable forms and rules year."
+  ],
+  "package": "minimal_isef_submission",
+  "scientific_status": {
+    "acceptance_evaluated": false,
+    "cohort": "natural-prevalence western-US pooled rolling temporal OOF development",
+    "dependency_groups": 355,
+    "joint_90_90_demonstrated": false,
+    "operationally_ready": false,
+    "positive_rows": 984,
+    "prevalence": 0.0028029795900927205,
+    "selected_average_precision": 0.018962710385963283,
+    "selected_chronological_model": "full_thunder_hgb",
+    "selected_confusion": {
+      "fn": 96,
+      "fp": 147125,
+      "tn": 202946,
+      "tp": 888
+    },
+    "selected_precision": 0.005999473019261821,
+    "selected_recall": 0.9024390243902439,
+    "selected_threshold": 0.0012534582342333
+  },
+  "source_branch": "main",
+  "source_commit": "d7a9f495f3493e4f4688dfe3d9ee760abe9cf619",
+  "source_status_counts": {
+    "modified": 12,
+    "staged": 1851,
+    "total": 2048,
+    "untracked": 197
+  },
+  "source_worktree_dirty": true
+}

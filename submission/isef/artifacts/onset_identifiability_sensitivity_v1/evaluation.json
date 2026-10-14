@@ -1,0 +1,14 @@
+{
+  "acceptance_evaluated": false,
+  "models_trained": false,
+  "operationally_ready": false,
+  "status": "insufficient_support",
+  "strict_dependency_groups": 11,
+  "strict_positive_events": 15,
+  "support_gate": {
+    "minimum_dependency_groups": 5,
+    "minimum_positive_events": 20,
+    "require_both_classes": true
+  },
+  "threshold_changed": false
+}

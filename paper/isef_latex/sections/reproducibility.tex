@@ -1,0 +1,18 @@
+\section{Reproducibility and Data Availability}
+
+Code, configurations, compact row-level predictions, thresholds, audit tables,
+figures, and SHA-256 manifests are included in the repository. Raw third-party
+archives are excluded from the compact submission but remain available from
+their original providers. The frozen random seed is 42.
+
+The final OOF population and complete lineage are stored in
+\path{artifacts/local_opportunity_lineage_v2}. The final thunder-model
+predictions are in \path{artifacts/isd_thunder_augmentation_v1}. Exact source
+and feature manifests record WFIGS, FPA-FOD, MODIS, gridMET, TIGER, ISD, and
+terrain provenance. The build script \path{scripts/build_latex_paper_assets.py}
+recreates every statistical figure and bootstrap endpoint in this paper.
+
+Generative AI assisted with code drafting, debugging, documentation structure,
+and prose editing. All data choices, scientific constraints, executed commands,
+metrics, and claims were checked against repository artifacts. AI assistance did
+not generate labels, observations, signatures, or approval forms.

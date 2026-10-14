@@ -1,0 +1,111 @@
+{
+  "experiment_id": "multimodal_wildfire_v1",
+  "status": "preregistered_not_run",
+  "research_question": "Can pre-issue ignition-opportunity, fire-danger, multispectral vegetation, weather, terrain, fuel-wetness, and incident-history features predict an official WFIGS wildfire discovery at one frozen threshold?",
+  "interpretation": "Prediction of official wildfire discovery, not exact physical ignition time",
+  "seed": 42,
+  "population": {
+    "primary_region": "Western United States",
+    "states": ["AZ", "CA", "CO", "ID", "MT", "NV", "NM", "OR", "UT", "WA", "WY"],
+    "cell_size_m": 5000,
+    "season": {"start": "05-01", "end": "10-31"},
+    "sampling": "frozen uniform opportunities before labels",
+    "positive_enrichment": false,
+    "quiet_history_days": 30
+  },
+  "target": {
+    "source": "WFIGS official wildfire discovery",
+    "candidate_horizons_hours": [1, 24, 72, 168],
+    "horizon_selection_data": "rolling temporal development only",
+    "outcome_window": "[issue_time, issue_time + selected_horizon)",
+    "same_cell": true
+  },
+  "years": {
+    "train": [2018, 2019, 2020],
+    "temporal_checks": [2021, 2022, 2023],
+    "sealed_prohibited": [2024, 2025],
+    "future_acceptance": 2025
+  },
+  "predictor_cutoff": {
+    "daily_features_days_before_issue": 2,
+    "subdaily_features_hours_before_issue": 6,
+    "post_issue_features_forbidden": true
+  },
+  "feature_families": {
+    "history_weather_wetness_terrain": "existing local frozen sources",
+    "published_fire_danger": ["energy_release_component", "burning_index", "dead_fuel_moisture_100h", "dead_fuel_moisture_1000h"],
+    "lightning": ["pre_cutoff_flash_count", "distance_to_recent_flash", "hours_since_recent_flash"],
+    "human_access": ["distance_to_road", "road_density", "distance_to_powerline", "population_density"],
+    "multispectral": ["NDVI", "NDMI", "NBR", "observation_age_days", "valid_observation_fraction"],
+    "hyperspectral_substudy": ["spectral_water_indices", "red_edge", "continuum_removed_absorption", "observation_age_days"]
+  },
+  "hyperspectral_role": "incremental mechanistic substudy; never required for the full opportunity population",
+  "external_transfer": {
+    "regions": ["Canada", "Australia", "Mediterranean Europe", "India"],
+    "target_if_official_discovery_not_harmonizable": "first satellite active-fire detection",
+    "reported_separately_from_primary_target": true,
+    "south_africa_reused": false
+  },
+  "temporal_oof": [
+    {"fit_years": [2018, 2019, 2020], "check_year": 2021},
+    {"fit_years": [2018, 2019, 2020, 2021], "check_year": 2022},
+    {"fit_years": [2018, 2019, 2020, 2021, 2022], "check_year": 2023}
+  ],
+  "bounded_candidates": [
+    "regularized_logistic",
+    "hist_gradient_boosting",
+    "extra_trees",
+    "calibrated_soft_voting_ensemble"
+  ],
+  "required_baselines": [
+    "incident_history_only",
+    "published_fire_danger_only",
+    "weather_history",
+    "full_without_multispectral",
+    "full_without_hyperspectral",
+    "full_multimodal"
+  ],
+  "selection": {
+    "primary": "maximum precision subject to recall >= 0.90 on pooled rolling temporal OOF",
+    "fallback": "maximum minimum(precision, recall)",
+    "tie_breakers": ["average_precision", "lower_false_alerts_per_true_positive", "candidate_order"],
+    "one_model_one_horizon_one_threshold_frozen": true
+  },
+  "success_gate": {
+    "precision": 0.90,
+    "recall": 0.90,
+    "interim_precision": 0.70,
+    "interim_recall": 0.70,
+    "same_frozen_threshold": true,
+    "natural_prevalence": true,
+    "point_estimates": true
+  },
+  "uncertainty": {
+    "incident_group_bootstrap_replicates": 1000,
+    "year_sensitivity": true,
+    "geographic_sensitivity": true,
+    "calibration_intervals": true
+  },
+  "resource_limits": {
+    "additional_storage_gb": 50,
+    "single_experiment_runtime": "overnight",
+    "resume_required": true
+  },
+  "forbidden": {
+    "acceptance_2024_access": true,
+    "acceptance_2025_access_before_freeze": true,
+    "south_africa_tuning_or_reuse": true,
+    "post_issue_predictors": true,
+    "positive_enrichment_for_reported_precision": true,
+    "test_threshold_tuning": true,
+    "fabricated_or_approximated_labels": true
+  },
+  "paper_policy": {
+    "write_final_paper_after_research": true,
+    "archive_old_paper_after_replacement_validates": true,
+    "production_ready_requires_more_than_70_70": true,
+    "overleaf_compatible": true
+  },
+  "acceptance_evaluated": false,
+  "operationally_ready": false
+}

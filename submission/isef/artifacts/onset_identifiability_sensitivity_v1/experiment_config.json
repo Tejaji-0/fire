@@ -1,0 +1,67 @@
+{
+  "experiment_id": "onset_identifiability_sensitivity_v1",
+  "preregistered_before_outcome_query": true,
+  "hypothesis": "Short-radius, 30-day quiet history and zero-day leads admit recurrent or already-active fire detections that materially suppress apparent onset predictability.",
+  "rationale": "FIRMS records are reduced to 5 km cell-dates without incident identity or acquisition time; the canonical issue date is derived backward from the future detection and permits lead zero.",
+  "allowed_inputs": {
+    "predictions": "artifacts/buffered_control_sensitivity_v1/chronological_outer_predictions.csv",
+    "cohort": "artifacts/buffered_control_sensitivity_v1/buffered_cohort.csv",
+    "selection": "artifacts/buffered_control_sensitivity_v1/selection_frozen_before_outer.json",
+    "source_manifest": "artifacts/buffered_control_sensitivity_v1/manifest.json",
+    "firms_index": "data/processed/emit_onset/firms_5km.sqlite",
+    "cohort_name": "buffered",
+    "candidate": "combined_pca_logistic",
+    "frozen_threshold": 0.27465383749812033,
+    "evaluation": "chronological_outer"
+  },
+  "strict_label_eligibility": {
+    "history_days": 90,
+    "chebyshev_radius_cells": 2,
+    "positive_minimum_lead_days": 1,
+    "positive_maximum_lead_days": 6,
+    "positive_history_cutoff": "observed_onset_date",
+    "control_history_cutoff": "prediction_date",
+    "retain_complete_event_triplet": true,
+    "canonical_labels_are_not_modified": true
+  },
+  "support_gate": {
+    "minimum_positive_events": 20,
+    "minimum_dependency_groups": 5,
+    "require_both_classes": true
+  },
+  "metrics": {
+    "primary": ["precision", "recall", "average_precision"],
+    "secondary": ["f1", "accuracy", "roc_auc", "brier_score", "tn", "fp", "fn", "tp"],
+    "bootstrap_cluster": "split_group",
+    "bootstrap_replicates": 1000,
+    "bootstrap_seed": 42
+  },
+  "dominant_bottleneck_criterion": {
+    "minimum_precision_improvement": 0.20,
+    "minimum_average_precision_improvement": 0.10,
+    "maximum_recall_decrease": 0.05,
+    "all_conditions_required": true
+  },
+  "success_90_90": {
+    "precision_at_least": 0.90,
+    "recall_at_least": 0.90,
+    "same_frozen_threshold": true,
+    "deployment_claim_allowed": false
+  },
+  "stop_conditions": [
+    "support_gate_fails",
+    "strict_subset_metrics_and_group_uncertainty_are_reported",
+    "no_rethresholding_or_refitting"
+  ],
+  "forbidden": {
+    "model_training": true,
+    "recalibration": true,
+    "threshold_selection": true,
+    "canonical_test": true,
+    "south_africa_holdout": true,
+    "dataset_v2_partial_features": true,
+    "dataset_v2_acceptance": true
+  },
+  "operationally_ready": false,
+  "acceptance_evaluated": false
+}

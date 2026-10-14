@@ -1,0 +1,40 @@
+{
+  "buffered_controls": 340,
+  "buffered_controls_with_future_3x3_detection": 0,
+  "buffered_minimum_chebyshev_cells": 2,
+  "candidate_support": {
+    "events_with_at_least_two": 170,
+    "median_future_clean_buffered_candidates": 7.0
+  },
+  "canonical_adjacent_controls": 11,
+  "canonical_controls": 340,
+  "canonical_controls_with_future_3x3_detection": 95,
+  "common_positive_events": 170,
+  "duplicate_positive_cell_dates": 0,
+  "event_identity_limitation": "event_id identifies a FIRMS cell-date, not a verified physical wildfire incident",
+  "excluded_without_two_buffered_controls": [
+    "15099e47fb510777c2001870",
+    "432869dd883259ddaf7da1df",
+    "4b4ca0e4a45df44b51ce373e",
+    "756c6a46167b14798c1d365f",
+    "7779fc05c1b9becb0f4d27f8",
+    "7cde184e52a3bd99175caff6",
+    "9b4ee36ea0dac416090522bc",
+    "a4e2acee6416846db1759a2a",
+    "ba2ddada9f7d7f8c3af65a19",
+    "f569e1427583f313ebf25e15"
+  ],
+  "lead_days_distribution": {
+    "0.0": 36,
+    "1.0": 28,
+    "2.0": 14,
+    "3.0": 20,
+    "4.0": 35,
+    "5.0": 18,
+    "6.0": 19
+  },
+  "positive_horizon_invalid_rows": 0,
+  "positive_horizon_valid_rows": 170,
+  "reporting_delay_limitation": "FIRMS detection date is observed activity, not ignition or incident discovery time",
+  "source_positive_events": 180
+}

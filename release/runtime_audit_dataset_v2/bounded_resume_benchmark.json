@@ -1,0 +1,25 @@
+{
+  "scope": "one_completed_frozen_development_batch_no_labels",
+  "rows": 500,
+  "seconds": 2.6001267000101507,
+  "rows_per_second": 192.29832146181494,
+  "attempts": 1,
+  "transient_failures": 0,
+  "errors": [],
+  "deadline_ms": 120000,
+  "maximum_retries": 2,
+  "comparison": {
+    "rows": 500,
+    "columns_compared": 50,
+    "values_compared": 25000,
+    "mismatch_count": 0,
+    "mismatch_examples": [],
+    "maximum_absolute_difference": 5.684341886080802e-14,
+    "semantics_equal": true,
+    "missing_fraction_saved": 0.0016799999999999999,
+    "missing_fraction_benchmark": 0.0016799999999999999,
+    "observation_nulls": 0
+  },
+  "actionable": true,
+  "note": "This measures bounded recovery, not a change in feature expression or sampling."
+}

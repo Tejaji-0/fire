@@ -1,0 +1,54 @@
+\section{Detailed Fold and Lineage Audit}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Check year & Fit years & Check rows & Positive incident overlap \\
+\midrule
+2020 & 2018--2019 & 86,943 & 0 \\
+2021 & 2018--2020 & 87,544 & 0 \\
+2022 & 2018--2021 & 88,439 & 0 \\
+2023 & 2018--2022 & 88,129 & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Rolling temporal OOF design. Each check year is absent from its fit
+years, and no linked positive incident identifier crosses the boundary.}
+\end{table}
+
+Every one of the 529,943 fit rows has a stable opportunity ID, issue-date
+semantics, cell, state, label rule, source incident IDs where present, MODIS
+observation date, weather/gridMET availability, active-incident status, OOF
+membership, fold, all candidate scores, thresholds, and decisions. The 178,888
+non-OOF rows have the explicit reason ``2018--2019 training-only.''
+
+\section{Source Compatibility Audits}
+
+\begin{longtable}{@{}p{0.18\linewidth}p{0.74\linewidth}@{}}
+\toprule
+Source & Finding \\
+\midrule
+\endhead
+FPA-FOD & 620/755 WFIGS incidents had a candidate within 5~km and $\pm1$ day; 438 were unique same-day matches within one mile. Discovery time remained reporting time, not ignition. \\
+FIRMS & Only 29/275 positive 2023 WFIGS incidents matched a qualifying detection within 5~km and $-2/+7$ days; seven detections preceded WFIGS discovery. \\
+GOES-18 GLM & A 24-date compatibility pilot found 20~km pre-issue lightning for 5.00\% of positives and 5.02\% of negatives; the sample was outcome-stratified and not a performance estimate. \\
+MRMS & Public lightning-jump/probability grids begin July 2022, too late for the frozen folds. \\
+ISD & 59,145 thunder reports supported complete coverage-aware features but only a marginal ranking gain. \\
+\bottomrule
+\end{longtable}
+
+\section{Required Event-Lightning Data}
+
+A future event model requires Western-US May--October coverage for 2018--2023,
+UTC event timestamps, coordinates, quality/location error, flash identifiers,
+coverage/outage metadata, and permission for derived scientific artifacts.
+Pre-issue 6-hour, 1-day, 3-day, and 7-day windows would be declared before
+modeling. Data from 2024/2025 and the consumed South Africa holdout must remain
+excluded until one model and threshold are frozen.
+
+\section{Student Completion Checklist}
+
+Before fair submission, replace bracketed author/school/mentor/date fields,
+confirm the applicable rule year, obtain truthful signatures and forms, run the
+official Rules Wizard, review the AI-assistance disclosure, and verify that no
+operational claim has been added.

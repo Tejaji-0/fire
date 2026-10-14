@@ -1,0 +1,26 @@
+{
+    "files.exclude": {
+        "**/.git": true,
+        "**/.svn": true,
+        "**/.hg": true,
+        "**/.jj": true,
+        "**/.DS_Store": true,
+        "**/Thumbs.db": true,
+        "**/flutter/ephemeral": true,
+        "**/Flutter/ephemeral": true,
+        "**/.symlinks": true,
+        "**/.plugin_symlinks": true,
+        "**/c:\\Users\\ptejaji\\Tejaji\\git_clones\\fire\\paper\\isef_latex\\main.aux": true,
+        "**/c:\\Users\\ptejaji\\Tejaji\\git_clones\\fire\\paper\\isef_latex\\main.log": true,
+        "**/c:\\Users\\ptejaji\\Tejaji\\git_clones\\fire\\paper\\isef_latex\\main.gz": true,
+        "**/c:\\Users\\ptejaji\\Tejaji\\git_clones\\fire\\paper\\isef_latex\\main.out": true,
+        "**/c:\\Users\\ptejaji\\Tejaji\\git_clones\\fire\\paper\\isef_latex\\synopsis.aux": true,
+        "**/c:\\Users\\ptejaji\\Tejaji\\git_clones\\fire\\paper\\isef_latex\\synopsis.log": true,
+        "**/c:\\Users\\ptejaji\\Tejaji\\git_clones\\fire\\paper\\isef_latex\\synopsis.gz": true,
+        "**/c:\\Users\\ptejaji\\Tejaji\\git_clones\\fire\\paper\\isef_latex\\synopsis.out": true,
+        "**/c:\\Users\\ptejaji\\Tejaji\\git_clones\\fire\\paper\\isef_latex\\Hyperspectral_Imaging_for_Multimodal_Wildfire_Discovery.aux": true,
+        "**/c:\\Users\\ptejaji\\Tejaji\\git_clones\\fire\\paper\\isef_latex\\Hyperspectral_Imaging_for_Multimodal_Wildfire_Discovery.log": true,
+        "**/c:\\Users\\ptejaji\\Tejaji\\git_clones\\fire\\paper\\isef_latex\\Hyperspectral_Imaging_for_Multimodal_Wildfire_Discovery.gz": true,
+        "**/c:\\Users\\ptejaji\\Tejaji\\git_clones\\fire\\paper\\isef_latex\\Hyperspectral_Imaging_for_Multimodal_Wildfire_Discovery.out": true
+    }
+}

@@ -1,0 +1,98 @@
+{
+  "captured_utc": "2026-10-10T05:24:00.887864+00:00",
+  "captured_epoch": 1791609840.8878646,
+  "processes": [],
+  "checkpoints": {
+    "valid_batches": 9,
+    "completed_rows": 2697,
+    "invalid_checkpoints": [],
+    "data_bytes": 2474020,
+    "per_year": {
+      "2018": {
+        "batches": 9,
+        "rows": 2697
+      }
+    },
+    "first_completed_utc": "2026-10-10T04:05:25.279982+00:00",
+    "last_completed_utc": "2026-10-10T05:23:15.238958+00:00",
+    "batch_gap_seconds": {
+      "median": 41.70138144493103,
+      "p90": 1386.9935212612145,
+      "minimum": 10.993391990661621,
+      "maximum": 4407.81954908371
+    },
+    "latest_batches": [
+      {
+        "path": "2018_20180503_000000.json",
+        "batch_id": "2018_20180503_000000",
+        "rows": 500,
+        "completed_utc": "2026-10-10T04:08:06.158136+00:00",
+        "completed_epoch": 1791605286.158136,
+        "data_file": "data\\processed\\dataset_v2\\feature_batches\\2018_20180503_000000.csv",
+        "data_bytes": 458692,
+        "data_sha256": "e954b3cf42523e708c655c8af081f15aae69a453df721351aa662438aeddb377"
+      },
+      {
+        "path": "2018_20180503_000500.json",
+        "batch_id": "2018_20180503_000500",
+        "rows": 36,
+        "completed_utc": "2026-10-10T05:21:33.977685+00:00",
+        "completed_epoch": 1791609693.977685,
+        "data_file": "data\\processed\\dataset_v2\\feature_batches\\2018_20180503_000500.csv",
+        "data_bytes": 32042,
+        "data_sha256": "cc50c3eeb503dea0f386a70f1096ea5caa154189dc876be0271548d62f764c19"
+      },
+      {
+        "path": "2018_20180504_000000.json",
+        "batch_id": "2018_20180504_000000",
+        "rows": 500,
+        "completed_utc": "2026-10-10T05:22:15.862839+00:00",
+        "completed_epoch": 1791609735.862839,
+        "data_file": "data\\processed\\dataset_v2\\feature_batches\\2018_20180504_000000.csv",
+        "data_bytes": 458252,
+        "data_sha256": "c3fde95c6106ff0ff0351ad13591100ac68ebc2892088494ea8b3b80fbfb23f1"
+      },
+      {
+        "path": "2018_20180504_000500.json",
+        "batch_id": "2018_20180504_000500",
+        "rows": 36,
+        "completed_utc": "2026-10-10T05:22:28.431874+00:00",
+        "completed_epoch": 1791609748.431874,
+        "data_file": "data\\processed\\dataset_v2\\feature_batches\\2018_20180504_000500.csv",
+        "data_bytes": 34201,
+        "data_sha256": "a00d44a2666e110ddab4e62305a47668961ff3e33c3673a3ddc23bf16e177068"
+      },
+      {
+        "path": "2018_20180505_000000.json",
+        "batch_id": "2018_20180505_000000",
+        "rows": 500,
+        "completed_utc": "2026-10-10T05:23:15.238958+00:00",
+        "completed_epoch": 1791609795.238958,
+        "data_file": "data\\processed\\dataset_v2\\feature_batches\\2018_20180505_000000.csv",
+        "data_bytes": 459860,
+        "data_sha256": "6f26d9b4d28c37bacc134f4ea74febb4c39de5889f42b000d4effc366758e180"
+      }
+    ]
+  },
+  "system": {
+    "cpu_percent_instant": 35.2,
+    "memory": {
+      "total": 33683980288,
+      "available": 2556293120,
+      "percent": 92.4,
+      "used": 31127687168,
+      "free": 2556293120
+    },
+    "disk": {
+      "total": 1023153270784,
+      "used": 888457793536,
+      "free": 134695477248
+    },
+    "network": {
+      "bytes_sent": 9332319647,
+      "bytes_recv": 31559822229,
+      "packets_sent": 110413636,
+      "packets_recv": 122197212
+    }
+  }
+}

@@ -1,0 +1,386 @@
+{
+  "acceptance_evaluated": false,
+  "calibration_diagnostic": {
+    "method": "sigmoid fitted only on pooled 2021/2022 temporal OOF scores; excluded from threshold/model selection",
+    "outer_ap_calibrated": 0.012333620895871564,
+    "outer_ap_raw": 0.012333620895871564,
+    "outer_brier_calibrated": 0.0028399002449723556,
+    "outer_brier_raw": 0.002838417827145157
+  },
+  "deployment_population": "uniform frozen western-CONUS May-October opportunities conditional on WFIGS 30-day quiet history; no observation/vegetation filtering",
+  "deployment_representative": true,
+  "earth_engine_used": false,
+  "interpretation": "wildfire incident discovery prediction, not ignition prediction",
+  "limitations": [
+    "WFIGS discovery is not ignition time and registry completeness is imperfect.",
+    "No weather, fuel, terrain, or observation-opportunity predictors are present.",
+    "Spatial-history and coordinates may not transfer beyond the frozen western-CONUS population.",
+    "2023 is a development outer evaluation, not the sealed 2024 acceptance set."
+  ],
+  "models_trained": true,
+  "operationally_ready": false,
+  "outer_2023": {
+    "climatology": {
+      "accuracy": 0.9971519023250008,
+      "average_precision": 0.002848097674999149,
+      "bootstrap_spatial_block": {
+        "f1": {
+          "percentile_95": [
+            0.0,
+            0.0
+          ],
+          "replicates": 1000
+        },
+        "precision": {
+          "percentile_95": [
+            0.0,
+            0.0
+          ],
+          "replicates": 1000
+        },
+        "recall": {
+          "percentile_95": [
+            0.0,
+            0.0
+          ],
+          "replicates": 1000
+        }
+      },
+      "brier_score": 0.002840027814947933,
+      "f1": 0.0,
+      "fn": 251,
+      "fp": 0,
+      "joint_90": false,
+      "positives": 251,
+      "precision": 0.0,
+      "prevalence": 0.002848097674999149,
+      "recall": 0.0,
+      "roc_auc": 0.5,
+      "rows": 88129,
+      "spatial_blocks": 355,
+      "threshold": 0.0026770428015564203,
+      "tn": 87878,
+      "tp": 0,
+      "unique_positive_incidents": 275
+    },
+    "hist_gradient_boosting": {
+      "accuracy": 0.5268753758694641,
+      "average_precision": 0.01589784400280899,
+      "bootstrap_spatial_block": {
+        "f1": {
+          "percentile_95": [
+            0.009649126867585674,
+            0.012346315495419447
+          ],
+          "replicates": 1000
+        },
+        "precision": {
+          "percentile_95": [
+            0.004849647848341391,
+            0.006213068754031635
+          ],
+          "replicates": 1000
+        },
+        "recall": {
+          "percentile_95": [
+            0.8830819717916492,
+            0.9550211788569383
+          ],
+          "replicates": 1000
+        }
+      },
+      "brier_score": 0.002821818509487236,
+      "f1": 0.010958774135395416,
+      "fn": 20,
+      "fp": 41676,
+      "joint_90": false,
+      "positives": 251,
+      "precision": 0.0055122055981101006,
+      "prevalence": 0.002848097674999149,
+      "recall": 0.9203187250996016,
+      "roc_auc": 0.8310674777391946,
+      "rows": 88129,
+      "spatial_blocks": 355,
+      "threshold": 0.0012294573688742282,
+      "tn": 46202,
+      "tp": 231,
+      "unique_positive_incidents": 275
+    },
+    "logistic_balanced": {
+      "accuracy": 0.5344211326578084,
+      "average_precision": 0.014956086665624226,
+      "bootstrap_spatial_block": {
+        "f1": {
+          "percentile_95": [
+            0.009743563042123905,
+            0.01257906952472966
+          ],
+          "replicates": 1000
+        },
+        "precision": {
+          "percentile_95": [
+            0.004897486070109227,
+            0.00633219217842928
+          ],
+          "replicates": 1000
+        },
+        "recall": {
+          "percentile_95": [
+            0.8823529411764706,
+            0.9529947916666666
+          ],
+          "replicates": 1000
+        }
+      },
+      "brier_score": 0.18366953160251284,
+      "f1": 0.01113440821343359,
+      "fn": 20,
+      "fp": 41011,
+      "joint_90": false,
+      "positives": 251,
+      "precision": 0.005601086271276853,
+      "prevalence": 0.002848097674999149,
+      "recall": 0.9203187250996016,
+      "roc_auc": 0.8233085999614279,
+      "rows": 88129,
+      "spatial_blocks": 355,
+      "threshold": 0.3322545388596927,
+      "tn": 46867,
+      "tp": 231,
+      "unique_positive_incidents": 275
+    },
+    "logistic_c01": {
+      "accuracy": 0.5598043776736376,
+      "average_precision": 0.012333620895871564,
+      "bootstrap_spatial_block": {
+        "f1": {
+          "percentile_95": [
+            0.009756164131034934,
+            0.012725949884095826
+          ],
+          "replicates": 1000
+        },
+        "precision": {
+          "percentile_95": [
+            0.004905259548475602,
+            0.006408641128499226
+          ],
+          "replicates": 1000
+        },
+        "recall": {
+          "percentile_95": [
+            0.831675402834401,
+            0.9204604231974921
+          ],
+          "replicates": 1000
+        }
+      },
+      "brier_score": 0.002838417827145157,
+      "f1": 0.011214762705816384,
+      "fn": 31,
+      "fp": 38763,
+      "joint_90": false,
+      "positives": 251,
+      "precision": 0.005643485621937768,
+      "prevalence": 0.002848097674999149,
+      "recall": 0.8764940239043825,
+      "roc_auc": 0.8065732019463058,
+      "rows": 88129,
+      "spatial_blocks": 355,
+      "threshold": 0.001637182383424512,
+      "tn": 49115,
+      "tp": 220,
+      "unique_positive_incidents": 275
+    }
+  },
+  "qualified_90_90": false,
+  "selected_candidate": "logistic_c01",
+  "selected_outer": {
+    "accuracy": 0.5598043776736376,
+    "average_precision": 0.012333620895871564,
+    "bootstrap_spatial_block": {
+      "f1": {
+        "percentile_95": [
+          0.009756164131034934,
+          0.012725949884095826
+        ],
+        "replicates": 1000
+      },
+      "precision": {
+        "percentile_95": [
+          0.004905259548475602,
+          0.006408641128499226
+        ],
+        "replicates": 1000
+      },
+      "recall": {
+        "percentile_95": [
+          0.831675402834401,
+          0.9204604231974921
+        ],
+        "replicates": 1000
+      }
+    },
+    "brier_score": 0.002838417827145157,
+    "f1": 0.011214762705816384,
+    "fn": 31,
+    "fp": 38763,
+    "joint_90": false,
+    "positives": 251,
+    "precision": 0.005643485621937768,
+    "prevalence": 0.002848097674999149,
+    "recall": 0.8764940239043825,
+    "roc_auc": 0.8065732019463058,
+    "rows": 88129,
+    "spatial_blocks": 355,
+    "threshold": 0.001637182383424512,
+    "tn": 49115,
+    "tp": 220,
+    "unique_positive_incidents": 275
+  },
+  "selection": {
+    "acceptance_evaluated": false,
+    "cohort_manifest_sha256": "3fa06b21e9b28ab5ec01a76911e3655d8876680c25070d7a87912080dc16a686",
+    "config_sha256": "6d380e97c85aab09878af038098389fe56aac5e867617c145f03cbe4e71d2a6b",
+    "evaluation_2023_labels_used": false,
+    "feature_columns": {
+      "categorical": [
+        "state"
+      ],
+      "numeric": [
+        "longitude",
+        "latitude",
+        "day_of_year_sin",
+        "day_of_year_cos",
+        "month_sin",
+        "month_cos",
+        "wfigs_r1_count_d31_90",
+        "wfigs_r1_count_d366_1095",
+        "wfigs_r1_count_d91_365",
+        "wfigs_r1_days_since_last_before_quiet",
+        "wfigs_r20_count_d31_90",
+        "wfigs_r20_count_d366_1095",
+        "wfigs_r20_count_d91_365",
+        "wfigs_r20_days_since_last_before_quiet",
+        "wfigs_r5_count_d31_90",
+        "wfigs_r5_count_d366_1095",
+        "wfigs_r5_count_d91_365",
+        "wfigs_r5_days_since_last_before_quiet"
+      ]
+    },
+    "frozen_before_2023_evaluation": true,
+    "selected_candidate": "logistic_c01",
+    "temporal_oof": {
+      "climatology": {
+        "accuracy": 0.0025229709687867577,
+        "assessment": {
+          "average_precision": 0.002529419323377204,
+          "best_precision_at_recall_90": 0.0025229709687867577,
+          "best_recall_at_precision_90": 0.0,
+          "joint_90": false,
+          "selected_recall": 1.0
+        },
+        "average_precision": 0.002529419323377204,
+        "brier_score": 0.0025166369298115234,
+        "candidate_order": 0,
+        "f1": 0.005033243211073134,
+        "fn": 0,
+        "fp": 175539,
+        "positives": 444,
+        "precision": 0.0025229709687867577,
+        "prevalence": 0.0025229709687867577,
+        "recall": 1.0,
+        "roc_auc": 0.5012746455203687,
+        "rows": 175983,
+        "threshold": 0.0026770428015564203,
+        "tn": 0,
+        "tp": 444
+      },
+      "hist_gradient_boosting": {
+        "accuracy": 0.48947341504577146,
+        "assessment": {
+          "average_precision": 0.01615900686486491,
+          "best_precision_at_recall_90": 0.0044455777033768655,
+          "best_recall_at_precision_90": 0.0022522522522522522,
+          "joint_90": false,
+          "selected_recall": 0.9031531531531531
+        },
+        "average_precision": 0.01615900686486491,
+        "brier_score": 0.002504964975986729,
+        "candidate_order": 3,
+        "f1": 0.00884760496877965,
+        "fn": 43,
+        "fp": 89801,
+        "positives": 444,
+        "precision": 0.0044455777033768655,
+        "prevalence": 0.0025229709687867577,
+        "recall": 0.9031531531531531,
+        "roc_auc": 0.8059986182070163,
+        "rows": 175983,
+        "threshold": 0.0012294573688742282,
+        "tn": 85738,
+        "tp": 401
+      },
+      "logistic_balanced": {
+        "accuracy": 0.5017700573350835,
+        "assessment": {
+          "average_precision": 0.013349752210023318,
+          "best_precision_at_recall_90": 0.00455485131420523,
+          "best_recall_at_precision_90": 0.0,
+          "joint_90": false,
+          "selected_recall": 0.9031531531531531
+        },
+        "average_precision": 0.013349752210023318,
+        "brier_score": 0.2007447721287492,
+        "candidate_order": 2,
+        "f1": 0.009063990416129835,
+        "fn": 43,
+        "fp": 87637,
+        "positives": 444,
+        "precision": 0.00455485131420523,
+        "prevalence": 0.0025229709687867577,
+        "recall": 0.9031531531531531,
+        "roc_auc": 0.8066639563529143,
+        "rows": 175983,
+        "threshold": 0.3322545388596927,
+        "tn": 87902,
+        "tp": 401
+      },
+      "logistic_c01": {
+        "accuracy": 0.5126063312933635,
+        "assessment": {
+          "average_precision": 0.011994631451414082,
+          "best_precision_at_recall_90": 0.004655698877291567,
+          "best_recall_at_precision_90": 0.0,
+          "joint_90": false,
+          "selected_recall": 0.9031531531531531
+        },
+        "average_precision": 0.011994631451414082,
+        "brier_score": 0.002561108352522678,
+        "candidate_order": 1,
+        "f1": 0.009263644239099048,
+        "fn": 43,
+        "fp": 85730,
+        "positives": 444,
+        "precision": 0.004655698877291567,
+        "prevalence": 0.0025229709687867577,
+        "recall": 0.9031531531531531,
+        "roc_auc": 0.7939202725361357,
+        "rows": 175983,
+        "threshold": 0.001637182383424512,
+        "tn": 89809,
+        "tp": 401
+      }
+    },
+    "thresholds": {
+      "climatology": 0.0026770428015564203,
+      "hist_gradient_boosting": 0.0012294573688742282,
+      "logistic_balanced": 0.3322545388596927,
+      "logistic_c01": 0.001637182383424512
+    }
+  },
+  "south_africa_reused": false,
+  "status": "complete_local_natural_prevalence_evaluation",
+  "target": "WFIGS wildfire discovery in target 5 km cell during [issue, issue+7) after quiet 30-day 3x3 history",
+  "threshold_changed_after_outer": false
+}

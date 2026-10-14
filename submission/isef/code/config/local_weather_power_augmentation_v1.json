@@ -1,0 +1,42 @@
+{
+  "experiment_id": "local_weather_power_augmentation_v1",
+  "hypothesis": "Pre-issue NASA POWER weather materially improves temporal ranking beyond incident history alone.",
+  "source": {
+    "provider": "NASA POWER",
+    "product": "MERRA-2/POWER source-native daily data",
+    "manifest": "data/processed/local_weather_power_v1/weather_manifest.json",
+    "time_standard": "LST",
+    "licence": "NASA public data terms"
+  },
+  "inputs": {
+    "local_history_config": "config/local_history_model_v1.json",
+    "local_history_cohort_root": "data/processed/local_history_v1",
+    "weather_processed_root": "data/processed/local_weather_power_v1",
+    "artifact_root": "artifacts/local_weather_power_augmentation_v1"
+  },
+  "features": {
+    "latest_source_day_before_issue": 2,
+    "windows_days": [1, 3, 7, 30],
+    "parameters": ["T2M_MAX", "T2M_MIN", "PRECTOTCORR", "WS10M", "RH2M"]
+  },
+  "rolling_oof": [
+    {"fit_years": [2018, 2019], "check_year": 2020},
+    {"fit_years": [2018, 2019, 2020], "check_year": 2021},
+    {"fit_years": [2018, 2019, 2020, 2021], "check_year": 2022},
+    {"fit_years": [2018, 2019, 2020, 2021, 2022], "check_year": 2023}
+  ],
+  "candidates": [
+    {"name": "history_logistic", "features": "history", "estimator": "logistic"},
+    {"name": "history_weather_logistic", "features": "history_weather", "estimator": "logistic"},
+    {"name": "history_weather_hgb", "features": "history_weather", "estimator": "hgb"}
+  ],
+  "success": {
+    "minimum_relative_ap_improvement": 0.50,
+    "secondary_joint_70": true,
+    "target_joint_90": true
+  },
+  "seed": 42,
+  "outer_evaluation_performed": false,
+  "acceptance_evaluated": false,
+  "operationally_ready": false
+}

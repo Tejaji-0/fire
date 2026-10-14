@@ -1,0 +1,60 @@
+{
+  "acceptance_accessed": false,
+  "created_utc": "2026-10-10T11:09:32.264115+00:00",
+  "dataset_v2_config_sha256": "7c6d8da038db8cea5974ec858de9b136929fd9fedd575b006e5ea19e2ea1818d",
+  "service": {
+    "geometry_crs": "EPSG:4269",
+    "item_id": "11518e416b6d43cba432ab6aa022b2e4",
+    "item_url": "https://www.arcgis.com/home/item.html?id=11518e416b6d43cba432ab6aa022b2e4",
+    "license_disclaimer": "Dynamic public data; no warranty. Users are responsible for determining fitness for use.",
+    "out_fields": [
+      "OBJECTID",
+      "UniqueFireIdentifier",
+      "FireDiscoveryDateTime",
+      "IncidentTypeCategory",
+      "IncidentTypeKind",
+      "InitialLatitude",
+      "InitialLongitude",
+      "FireCauseGeneral",
+      "FireCauseSpecific",
+      "DiscoveryAcres",
+      "ContainmentDateTime"
+    ],
+    "page_size": 2000,
+    "provider": "National Interagency Fire Center (NIFC)",
+    "request_out_sr": 4326,
+    "service_url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Incident_Locations/FeatureServer/0",
+    "title": "WFIGS Fire Incident Locations Historic",
+    "verified_wf_counts": {
+      "2018": 22633,
+      "2019": 25451,
+      "2020": 33402,
+      "2021": 36907,
+      "2022": 37815,
+      "2023": 37162,
+      "2024": 41513
+    },
+    "where": "IncidentTypeCategory = 'WF' AND FireDiscoveryDateTime >= DATE '{year}-01-01' AND FireDiscoveryDateTime < DATE '{next_year}-01-01'"
+  },
+  "version": "local_wfigs_history_v1",
+  "years": {
+    "2015": {
+      "bytes": 8591500,
+      "deduplicated": 19480,
+      "downloaded": 19638,
+      "sha256": "1327f6e947572c0bc553bede36074b82966ae2b5264dc0a94af754e294376b49"
+    },
+    "2016": {
+      "bytes": 8747257,
+      "deduplicated": 19779,
+      "downloaded": 19798,
+      "sha256": "23a8fe9dbba08d35c6998c595391d5dc4b2e7f8dd8b70afa60bfe827384244da"
+    },
+    "2017": {
+      "bytes": 11117653,
+      "deduplicated": 25083,
+      "downloaded": 25119,
+      "sha256": "9eb33187d11623a4b5c3deaa3280d8498de8e52b37c03e0e42b800f2f35e823a"
+    }
+  }
+}

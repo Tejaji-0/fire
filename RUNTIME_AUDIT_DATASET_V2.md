@@ -94,3 +94,27 @@ for over an hour. The active process was not terminated by this audit.
 
 Machine-readable evidence: `release/runtime_audit_dataset_v2/runtime_report.json`,
 `resume_safety.json`, `benchmark.json`, and timestamped snapshots.
+
+## 2026-10-10 Follow-up Reassessment
+
+At 2026-10-10T08:55:41Z, 90,693 of 600,000 rows (15.12%) were checkpointed
+across 328 valid batches. Sustained bounded-resume throughput was 6.95 rows/s;
+the latest 50 checkpoints averaged 6.79 rows/s. Remaining ETA was 20.35 hours
+at the sustained rate and 20.82 hours at the recent rate.
+
+One PowerShell wrapper (PID 74112) and its Python worker (PID 58172) were active.
+No duplicate extractor was launched, interrupted, or modified. The frozen
+cohort and feature expression remain unchanged. Machine-readable evidence is in
+`release/runtime_audit_dataset_v2/current_progress.json`.
+
+## EECU Quota Exhaustion Stop
+
+Earth Engine EECU quota was reported completely exhausted after the follow-up
+snapshot. The exact bounded Python worker (PID 58172) and PowerShell wrapper
+(PID 74112) were deliberately stopped. Verification found no remaining Dataset
+V2 extractor process.
+
+The final preserved state is 94,008 of 600,000 rows (15.668%) across 340 signed
+checkpoints, with latest checkpoint UTC 2026-10-10T09:03:00.980345Z. No cohort,
+label, feature expression, or completed checkpoint was changed. Resume only
+after quota is restored, using the existing bounded command and hash checks.

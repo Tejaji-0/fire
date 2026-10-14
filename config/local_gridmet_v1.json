@@ -1,0 +1,31 @@
+{
+  "version": "local_gridmet_v1",
+  "purpose": "Acquire published daily fire-danger indices for the preregistered multimodal wildfire baseline.",
+  "source": {
+    "provider": "Climatology Lab gridMET",
+    "base_url": "https://www.northwestknowledge.net/metdata/data",
+    "spatial_resolution": "1/24 degree, approximately 4 km",
+    "temporal_resolution": "daily, midnight-to-midnight Mountain Standard Time",
+    "license": "CC0",
+    "years": [2017, 2018, 2019, 2020, 2021, 2022, 2023],
+    "variables": {
+      "erc": "energy_release_component-g",
+      "bi": "burning_index_g",
+      "fm100": "dead_fuel_moisture_100hr",
+      "fm1000": "dead_fuel_moisture_1000hr"
+    }
+  },
+  "raw_root": "data/raw/local_gridmet_v1",
+  "processed_root": "data/processed/local_gridmet_v1",
+  "request": {
+    "connect_timeout_seconds": 30,
+    "read_timeout_seconds": 300,
+    "chunk_bytes": 1048576,
+    "attempts": 4
+  },
+  "forbidden": {
+    "years": [2024, 2025],
+    "south_africa": true,
+    "earth_engine": true
+  }
+}

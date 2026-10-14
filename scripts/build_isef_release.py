@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import shutil
 from pathlib import Path
 
 import markdown
@@ -127,28 +128,18 @@ def main() -> None:
     cohort = ARTIFACTS / "model_cohort.csv"
     if sha256(cohort) != report["cohort_sha256"] or report["support"] != feasibility["support"]:
         raise ValueError("Canonical artifacts disagree")
-    paper_path = ROOT / "docs/ISEF_PAPER.md"
+    paper_path = ROOT / "paper/isef_latex/main.tex"
     paper = paper_path.read_text(encoding="utf-8")
-    verify_paper(paper, report)
-    css = """
-    @page { size: Letter; margin: 0.72in; @bottom-right { content: counter(page); font: 9pt sans-serif; } }
-    body { font-family: 'DejaVu Sans', sans-serif; color: #17231f; font-size: 9.4pt; line-height: 1.35; }
-    h1 { font-size: 21pt; color: #153f4b; margin-bottom: 0.25em; }
-    h2 { font-size: 13pt; color: #153f4b; border-bottom: 1px solid #9cb4b5; padding-bottom: 2px; }
-    h3 { font-size: 10.5pt; color: #2f5a5f; }
-    table { width: 100%; border-collapse: collapse; margin: 0.7em 0; font-size: 8.7pt; }
-    th, td { border: 1px solid #b8c6c3; padding: 4px 6px; text-align: right; }
-    th:first-child, td:first-child { text-align: left; }
-    th { background: #e8f0ee; }
-    code { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.5pt; }
-    blockquote { border-left: 3px solid #d66b3d; padding-left: 10px; color: #42534d; }
-    """
-    html_body = markdown.markdown(paper, extensions=["tables", "fenced_code", "sane_lists"])
-    html = f"<!doctype html><html><head><meta charset='utf-8'><style>{css}</style></head><body>{html_body}</body></html>"
-    html_path = RELEASE / "ISEF_PAPER.html"
+    paper_pdf = ROOT / "paper/isef_latex/build_single/main.pdf"
+    if "research-only" not in paper.lower() or not paper_pdf.is_file():
+        raise ValueError("Validated research-only LaTeX paper is unavailable")
+    tex_path = RELEASE / "ISEF_PAPER.tex"
     pdf_path = RELEASE / "ISEF_PAPER.pdf"
-    html_path.write_text(html, encoding="utf-8")
-    build_pdf(paper, pdf_path)
+    shutil.copy2(paper_path, tex_path)
+    shutil.copy2(paper_pdf, pdf_path)
+    stale_html = RELEASE / "ISEF_PAPER.html"
+    if stale_html.exists():
+        stale_html.unlink()
     table = metric_table(report)
     (RELEASE / "tables").mkdir(exist_ok=True)
     table.to_csv(RELEASE / "tables/test_metrics.csv", index=False)
@@ -158,25 +149,48 @@ def main() -> None:
         "CITATION.cff", "release/ISEF_CHECKLIST.md", "release/FINAL_REPOSITORY.md",
         "FINAL_RESULTS.md", "FINAL_METRICS.json", "FINAL_METRICS.csv",
         "EXPERIMENT_LOG.md", "BOTTLENECKS.md",
+        "DATASET_V2_PROTOCOL.md", "DATASET_V2_AUDIT.md",
         "RUNTIME_AUDIT_DATASET_V2.md", "EXPERIMENT_LOG_V2.md",
+        "FINAL_RESULTS_V2.md", "FINAL_METRICS_V2.json", "FINAL_METRICS_V2.csv",
+        "EXISTING_DATA_INVENTORY.md", "EXISTING_DATA_REUSE_RESULTS.md",
+        "EXISTING_DATA_DIAGNOSTICS_V2.md",
+        "REPRODUCIBILITY_AUDIT_V3.md",
+        "DATASET_V2_PARTIAL_AUDIT.md",
+        "BUFFERED_CONTROL_SENSITIVITY_V1.md",
+        "ONSET_IDENTIFIABILITY_AUDIT_V1.md",
+        "CLEANUP_INVENTORY.md", "CLEANUP_REPORT.md", "GIT_STATUS_REPORT.md",
+        "LOCAL_HISTORY_MODEL_V1.md",
+        "LOCAL_WEATHER_AUGMENTATION_V1.md", "LOCAL_WEATHER_ACQUISITION_LOG.md",
+        "LOCAL_TERRAIN_AUGMENTATION_V1.md",
     )]
     for relative in ("archive", "artifacts/event_first_onset",
                      "artifacts/final_optimization_v1", "artifacts/final_optimization_v2",
+                     "artifacts/existing_data_reuse_v1",
+                     "artifacts/existing_data_alternatives_v2",
+                     "artifacts/reproducibility_audit_v3",
+                     "artifacts/dataset_v2_partial_audit_v1",
+                     "artifacts/buffered_control_sensitivity_v1",
+                     "artifacts/onset_identifiability_sensitivity_v1",
+                     "artifacts/90_90_evidence_v1",
+                     "artifacts/local_history_model_v1",
+                     "artifacts/local_weather_power_augmentation_v1",
+                     "artifacts/local_terrain_augmentation_v1",
                      "artifacts/independent_holdout_v1",
                      "config", "data/pipeline",
                      "data/processed/independent_holdout_v1",
                      "data/processed/event_first_onset", "data/processed/emit_onset",
-                     "docs", "labels", "models", "notebooks", "release/figures",
+                     "docs", "labels", "models", "notebooks", "reports", "release/figures",
                      "release/runtime_audit_dataset_v2",
-                     "scripts", "tests", "web"):
+                     "paper/isef_latex", "scripts", "tests", "web"):
         canonical.extend(path for path in (ROOT / relative).rglob("*")
                          if path.is_file() and "__pycache__" not in path.parts)
-    canonical.extend((html_path, pdf_path, RELEASE / "tables/test_metrics.csv"))
+    canonical.extend((tex_path, pdf_path, RELEASE / "tables/test_metrics.csv"))
+    release_manifest = (RELEASE / "manifest.json").resolve()
     canonical = sorted(set(path.resolve() for path in canonical
-                           if path.name != "manifest.json"))
+                           if path.resolve() != release_manifest))
     manifest = {path.relative_to(ROOT).as_posix(): {"sha256": sha256(path), "bytes": path.stat().st_size}
                 for path in canonical}
-    payload = {"release": "event-first-emit-isef", "author": "Sri Narayana Tejaji Panda",
+    payload = {"release": "multimodal-wildfire-isef-latex", "author": "Sri Narayana Tejaji Panda",
                "operationally_ready": False, "raw_archives_included": False,
                "prepared_event_first_and_emit_data_included": True,
                "cohort_sha256": report["cohort_sha256"], "support": report["support"], "files": manifest}

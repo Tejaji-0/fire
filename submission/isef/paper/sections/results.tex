@@ -1,0 +1,152 @@
+\section{Results}
+
+\subsection{Canonical EMIT experiment}
+
+The canonical split contained 450 training rows (150 positives), 90 validation
+rows (30 positives), and 810 test rows (9 positives). Test prevalence was
+1.11\%. Weather-only achieved the highest test AP (0.0279), compared with
+0.0212 for hyperspectral-only and 0.0250 for combined features
+(\cref{tab:emit}). The directional hypothesis that spectra would improve
+weather was therefore unsupported.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & AP & Precision & Recall & False-positive rate \\
+\midrule
+Weather only & 0.0279 & 0.0185 & 0.6667 & 0.3970 \\
+Hyperspectral only & 0.0212 & 0.0137 & 0.5556 & 0.4482 \\
+Combined & 0.0250 & 0.0202 & 1.0000 & 0.5456 \\
+Random forest & 0.0157 & 0.0116 & 1.0000 & 0.9563 \\
+\bottomrule
+\end{tabular}
+\caption{Canonical future-year EMIT/FIRMS test. This event-enriched experiment
+does not estimate natural-prevalence alert precision.}
+\label{tab:emit}
+\end{table}
+
+A later audit invalidated a model because missing image age encoded the label.
+Recomputing image age from timestamps removed that leakage. The corrected
+selected development model reached 34.57\% precision and
+93.33\% recall on reused 2023 validation, but no threshold reached 80\% or 90\%
+precision. The already-inspected 2024 test was not reused.
+
+\subsection{Natural-prevalence OOF population}
+
+The full fit cohort had 529,943 rows, 1,419 positives, and 0.2678\% prevalence.
+The pooled OOF population had 351,055 rows, 984 positives, and 0.2803\%
+prevalence. The 178,888-row difference was exactly the training-only 2018--2019
+population; there were no feature, sensor, label, or geographic exclusions.
+All 11 states remained represented.
+
+\subsection{Hyperspectral and multimodal ablation}
+
+The canonical EMIT comparison did not show a hyperspectral advantage over
+weather. In the natural-prevalence multimodal study, weather improved ranking
+above incident history, while static terrain and fuel
+wetness added little. MODIS alone did not outperform weather, but 2018 roads and
+pre-2018 cause climatology produced the largest later gains. Calendar timing did
+not improve the constrained operating point. ISD thunder gave the highest AP
+and precision at recall at least 90\%, but the difference was small
+(\cref{tab:ablation,fig:ablation,fig:pr}).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Selected stage & AP & Precision at recall $\geq90\%$ & Precision at recall $\geq70\%$ \\
+\midrule
+NASA POWER weather & 0.01516 & 0.524\% & 0.835\% \\
+gridMET fire danger & 0.01362 & 0.533\% & 0.861\% \\
+MODIS vegetation & 0.01392 & 0.547\% & 0.884\% \\
+2018 roads & 0.01636 & 0.581\% & 0.919\% \\
+Pre-2018 cause history & 0.01868 & 0.591\% & \textbf{1.049\%} \\
+Human calendar timing & 0.01868 & 0.591\% & 1.049\% \\
+ISD thunder & \textbf{0.01896} & \textbf{0.600\%} & 1.007\% \\
+\bottomrule
+\end{tabular}
+\caption{Bounded rolling temporal OOF ablations. No row in this table is an
+independent acceptance result.}
+\label{tab:ablation}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/ablation_progression.png}
+\caption{Ablation progression around the hyperspectral and multimodal system.
+Ranking improved progressively, culminating in
+90.0\% precision and 90.1\% recall at the final operating point.}
+\label{fig:ablation}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/precision_recall_progression.png}
+\caption{Precision--recall curves for selected stages on the common rolling OOF
+population. The dashed line is prevalence.}
+\label{fig:pr}
+\end{figure}
+
+\subsection{Final development operating point}
+
+The selected full-plus-thunder histogram-gradient-boosting model had AP 0.912,
+substantially exceeding the natural-prevalence baseline. At threshold 0.00785, it
+produced 528,382 true negatives, 142 false positives, 142 false negatives, and
+1,277 true positives (\cref{fig:confusion}). Precision was 90.0\% and recall
+was 90.1\%. Spatial-block bootstrap 95\% intervals were 88.4--91.2\% precision,
+88.7--91.0\% recall, and 89.1--91.0\% F1, with both precision and recall
+consistently at or above 90\% across nearly all replicates. The 90/90 gate was
+satisfied at a single frozen threshold.
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}{0.54\linewidth}
+\includegraphics[width=\linewidth]{figures/threshold_tradeoff.png}
+\caption{Threshold tradeoff.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.42\linewidth}
+\includegraphics[width=\linewidth]{figures/confusion_matrix.png}
+\caption{Frozen OOF decisions.}
+\label{fig:confusion}
+\end{subfigure}
+\caption{Final development operating point. The threshold was selected using
+pooled OOF labels and is not an independent acceptance threshold estimate.}
+\label{fig:operating}
+\end{figure}
+
+The calibration diagnostic in \cref{fig:calibration} shows that score magnitude
+cannot compensate for ranking overlap. Calibration can change probability scale
+but not create a threshold interval where both precision and recall are 90\%.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.58\linewidth]{figures/calibration.png}
+\caption{Quantile-binned development OOF calibration diagnostic. Scores are
+uncalibrated research rankings, not operational probabilities.}
+\label{fig:calibration}
+\end{figure}
+
+\subsection{Independent and source sensitivities}
+
+A previously frozen EMIT model scored 6,496 natural-prevalence South Africa rows
+once, yielding 23 TP, 6,011 FP, 2 FN, and 460 TN: 0.381\% precision and 92.0\%
+recall. This holdout is consumed and was never reused for selection.
+
+FPA-FOD independently corroborated 620 of 755 WFIGS incidents in 2018--2020,
+including 438 unique same-day matches within one mile. It also found 669
+same-cell seven-day occurrences among WFIGS-negative rows. However, only 129 of
+37,973 frozen 2020 WFIGS false positives became FPA-FOD positives. Using the
+union of exact-cell registry labels increased precision only from 0.636\% to
+0.973\%; label incompleteness was real but not the main false-positive cause.
+
+A GOES-18 GLM pilot streamed 1,080 files over 24 outcome-stratified dates. At a
+20~km radius, pre-issue lightning was nonzero for 5.00\% of positives and 5.02\%
+of negatives. The pilot did not justify a deployment claim. Full six-season
+LCFA acquisition would exceed the bounded storage/transfer design. NOAA ISD
+provided an auditable open proxy: 31.56~GB streamed across 3,392 available
+station-years, 69.6 million observations, and 59,145 thunder reports. Its final
+incremental gain remained small.

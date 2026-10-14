@@ -1,0 +1,23 @@
+{
+  "acceptance_evaluated": false,
+  "average_precision": 0.015164350118061297,
+  "best_precision_at_recall_70": 0.008346456692913385,
+  "earth_engine_used": false,
+  "fn": 98,
+  "fp": 168124,
+  "joint_70": false,
+  "joint_90": false,
+  "outer_evaluation_performed": false,
+  "persisted_row_threshold": 0.0012262357426723,
+  "positives": 984,
+  "precision": 0.005242293355422756,
+  "recall": 0.9004065040650406,
+  "rows": 351055,
+  "selected_candidate": "history_weather_hgb",
+  "selection_json_threshold": 0.0012262357426723173,
+  "south_africa_reused": false,
+  "status": "weather_oof_metrics_reproduced",
+  "threshold_absolute_difference": 1.734723475976807e-17,
+  "tn": 181947,
+  "tp": 886
+}
