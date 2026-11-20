@@ -1,1 +1,0 @@
-"""Active-fire evidence and label-provenance utilities."""

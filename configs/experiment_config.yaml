@@ -1,0 +1,57 @@
+# Experiment configuration
+
+experiment_001_baseline:
+  name: "Paper Baseline"
+  description: "Reproduce Wilkins et al. 2024 HGB baseline"
+  model: "hist_gradient_boosting_baseline"
+  features:
+    - historical
+    - weather
+    - fire_danger
+    - terrain
+  years:
+    train: [2018, 2019]
+    val: [2019]
+    test: [2020, 2021, 2022, 2023]
+  evaluation:
+    - rolling_oof
+    - per_year_metrics
+
+experiment_002_full:
+  name: "Full Feature Set"
+  description: "All available features including HLS"
+  model: "hist_gradient_boosting"
+  features:
+    - historical
+    - weather
+    - fire_danger
+    - terrain
+    - modis
+    - roads
+    - cause
+    - calendar
+    - thunder
+    - hls
+  years:
+    train: [2018, 2019, 2020]
+    val: [2021, 2022]
+    test: [2023]
+  evaluation:
+    - rolling_oof
+    - spatial_bootstrap
+    - ablation_study
+
+experiment_003_ablation:
+  name: "Cumulative Ablation"
+  description: "Test incremental feature families"
+  model: "hist_gradient_boosting"
+  ablation_order:
+    - [historical]
+    - [historical, weather]
+    - [historical, weather, fire_danger]
+    - [historical, weather, fire_danger, terrain]
+    - [historical, weather, fire_danger, terrain, modis]
+  years:
+    train: [2018, 2019, 2020]
+    val: [2021]
+    test: [2022, 2023]

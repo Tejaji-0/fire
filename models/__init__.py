@@ -1,1 +1,0 @@
-"""Model architectures used by the canonical global LFMC workflow."""

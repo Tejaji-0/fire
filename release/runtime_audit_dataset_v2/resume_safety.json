@@ -1,9 +1,0 @@
-{
-  "checkpoints_verified": 5,
-  "rows_verified": 1625,
-  "verification_seconds": 0.08634690000326373,
-  "rows_per_second": 18819.43648166383,
-  "duplicate_completed_ids": 0,
-  "ids_outside_frozen_frame": 0,
-  "resume_safe": true
-}

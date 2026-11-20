@@ -1,3 +1,0 @@
-{
-  "experiment_id":"isd_thunder_augmentation_v1","cause_config":"config/fpa_cause_augmentation_v1.json","cause_evaluation":"artifacts/fpa_cause_augmentation_v1/evaluation.json","thunder_root":"data/processed/isd_thunder_v1/features","thunder_manifest":"data/processed/isd_thunder_v1/feature_manifest.json","artifact_root":"artifacts/isd_thunder_augmentation_v1","primary_gate":{"precision":0.90,"recall":0.90},"interim_gate":{"precision":0.70,"recall":0.70},"interpretation":"station thunder timing proxy, not event-level lightning","forbidden":{"post_issue_observations":true,"acceptance_2024":true,"acceptance_2025":true,"south_africa":true}
-}

@@ -1,0 +1,108 @@
+# Data source configuration
+
+emit:
+  base_url: "https://search.earthdata.nasa.gov"
+  collection: "EMITL2ARFL"
+  version: "001"
+  required_credentials: ["NASA_EARTHDATA_USER", "NASA_EARTHDATA_PASS"]
+  spatial_resolution_m: 60
+  spectral_bands: 285
+  wavelength_range_nm: [380, 2500]
+  availability: "2022-present"
+  notes: "N/A - requires NASA Earthdata login"
+
+aviris:
+  base_url: "https://aviris.jpl.nasa.gov"
+  required_credentials: []
+  availability: "campaign-based"
+  notes: "Not used - campaign data only"
+
+prisma:
+  base_url: "https://prisma.asi.it"
+  required_credentials: ["PRISMA_USER", "PRISMA_PASS"]
+  availability: "limited"
+  notes: "Not used in current pipeline - Italian satellite"
+
+hls:
+  source: "Google_Earth_Engine"
+  collection: "NASA/HLS/HLSL30/v002"
+  required_credentials: ["GEE_PROJECT"]
+  spatial_resolution_m: 30
+  availability: "2013-present"
+  bands: ["B02", "B03", "B04", "B05", "B06", "B07"]
+  
+wfigs:
+  source: "NIFC"
+  base_url: "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services"
+  required_credentials: []
+  availability: "2014-present"
+  notes: "ArcGIS REST API"
+
+firms:
+  source: "NASA"
+  base_url: "https://firms.modaps.eosdis.nasa.gov"
+  required_credentials: []
+  availability: "real-time"
+  products: ["VIIRS_NOAA20_NRT", "VIIRS_SNPP_NRT", "MODIS_NRT"]
+
+nasa_power:
+  source: "NASA"
+  base_url: "https://power.larc.nasa.gov/api/temporal/daily/point"
+  required_credentials: []
+  availability: "1984-present"
+  community: "RE"
+  parameters:
+    - T2M
+    - T2M_MAX
+    - T2M_MIN
+    - RH2M
+    - WS10M
+    - WS10M_MAX
+    - PRECTOTCORR
+
+gridmet:
+  source: "University_of_Idaho"
+  base_url: "https://www.northwestknowledge.net/metdata/data"
+  required_credentials: []
+  availability: "1979-present"
+  variables:
+    - erc
+    - bi
+    - fm100
+    - fm1000
+    - tmmx
+    - tmmn
+
+modis:
+  source: "NASA"
+  product: "MOD13Q1.061"
+  required_credentials: []
+  availability: "2000-present"
+  spatial_resolution_m: 250
+  
+srtm:
+  source: "OpenTopography"
+  base_url: "https://portal.opentopography.org/API/globaldem"
+  demtype: "SRTMGL3"
+  required_credentials: ["OPENTOPOGRAPHY_API_KEY"]
+  availability: "global"
+  spatial_resolution_m: 90
+
+tiger_roads:
+  source: "US_Census"
+  base_url: "https://www2.census.gov/geo/tiger/TIGER2021"
+  required_credentials: []
+  availability: "annual"
+
+fpa_fod:
+  source: "USFS"
+  base_url: "https://www.fs.usda.gov/rds/archive/products/RDS-2013-0009.6"
+  required_credentials: []
+  availability: "1992-2020"
+  format: "SQLite"
+
+noaa_isd:
+  source: "NOAA"
+  base_url: "https://www.ncei.noaa.gov/data/global-hourly/access"
+  required_credentials: []
+  availability: "1901-present"

@@ -1,0 +1,76 @@
+# Model configuration
+
+hist_gradient_boosting:
+  name: "HistGradientBoostingClassifier"
+  description: "Paper-exact HGB from Wilkins et al. 2024"
+  params:
+    learning_rate: 0.05
+    max_iter: 300
+    max_leaf_nodes: 63
+    min_samples_leaf: 20
+    l2_regularization: 0.0
+    early_stopping: true
+    validation_fraction: 0.1
+    n_iter_no_change: 20
+    random_state: null  # set per seed
+
+hist_gradient_boosting_fast:
+  name: "HistGradientBoostingClassifier"
+  description: "Faster version for development"
+  params:
+    learning_rate: 0.1
+    max_iter: 100
+    max_leaf_nodes: 31
+    min_samples_leaf: 20
+    l2_regularization: 0.0
+    early_stopping: true
+    validation_fraction: 0.1
+    n_iter_no_change: 10
+    random_state: null
+
+hist_gradient_boosting_baseline:
+  name: "HistGradientBoostingClassifier"
+  description: "Paper baseline (250 iter, 15 leaves)"
+  params:
+    learning_rate: 0.04
+    max_iter: 250
+    max_leaf_nodes: 15
+    min_samples_leaf: 40
+    l2_regularization: 10.0
+    early_stopping: true
+    validation_fraction: 0.1
+    n_iter_no_change: 30
+    random_state: null
+
+random_forest:
+  name: "RandomForestClassifier"
+  description: "Random forest comparison"
+  params:
+    n_estimators: 200
+    max_depth: 15
+    min_samples_leaf: 10
+    n_jobs: -1
+    random_state: null
+
+logistic_regression:
+  name: "LogisticRegression"
+  description: "Baseline logistic regression"
+  params:
+    max_iter: 1000
+    C: 1.0
+    class_weight: "balanced"
+    random_state: null
+
+ensemble:
+  n_members: 5
+  aggregation: "mean"
+  seeds: [42, 123, 456, 789, 1011]
+
+train_val_split:
+  method: "chronological"
+  val_year_offset: -1  # use year before test as validation
+
+threshold:
+  target_recall: 0.85
+  metric: "precision"
+  optimization: "maximize"

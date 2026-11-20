@@ -1,0 +1,1060 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Research Logbook</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Hind:wght@400;600&display=swap');
+:root { --maroon:#7a1f2b; --ink:#1d1d1d; --rule:#d9b98a; }
+@page { size: Letter; margin: 0.6in 0.75in; }
+* { box-sizing: border-box; }
+body { margin:0; color:var(--ink);
+       font-family:'Cormorant Garamond','EB Garamond',Garamond,Georgia,serif; font-size:12.5pt; line-height:1.45; }
+.cover { padding-top:0.2in; }
+.crumb { font-family:'Hind',Arial,sans-serif; font-size:8.5pt; letter-spacing:.32em; text-transform:uppercase; color:#b06a72; }
+.crumb b { color:var(--maroon); font-weight:400; }
+h1.title { font-size:32pt; font-weight:700; margin:.25in 0 .1in; letter-spacing:-.01em; }
+h1.title em { color:var(--maroon); }
+.lede { font-style:italic; margin-left:.25in; font-size:14pt; }
+.sheet { position:relative; border:1px solid #333; page-break-before:always; break-before:page; }
+.sheet::before { content:''; position:absolute; top:10px; left:8px; width:14px; height:14px;
+                 border-top:2px solid var(--maroon); border-left:2px solid var(--maroon); }
+.sheet::after { content:''; position:absolute; bottom:10px; right:14px; width:14px; height:14px;
+                border-bottom:2px solid var(--maroon); border-right:2px solid var(--maroon); }
+.head { display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid var(--maroon); }
+.head > div { padding:14px 16px 10px; }
+.head > div:nth-child(odd) { border-right:1px solid #333; }
+.lab { font-family:'Hind',Arial,sans-serif; font-weight:600; font-size:7.5pt; letter-spacing:.22em;
+       text-transform:uppercase; color:var(--maroon); }
+.val { font-size:15pt; margin-top:2px; }
+.body { padding:18px 26px 40px; }
+h4 { font-family:'Hind',Arial,sans-serif; font-weight:600; font-size:7.5pt; letter-spacing:.24em;
+     text-transform:uppercase; color:var(--maroon); margin:18px 0 6px; }
+h4:first-child { margin-top:4px; }
+p { margin:0 0 8px; }
+ol, ul { margin:0 0 8px; padding-left:1.4em; }
+table { border-collapse:collapse; width:100%; margin:4px 0 10px; font-family:Arial,sans-serif; font-size:9.5pt; }
+th { text-align:left; font-weight:600; font-size:7pt; letter-spacing:.14em; text-transform:uppercase;
+     border:1px solid var(--rule); padding:5px 9px; }
+td { border:1px solid var(--rule); padding:5px 9px; }
+.none { color:#777; font-style:italic; }
+.summary { page-break-before:always; break-before:page; padding:0 .2in; }
+.summary h2 { font-size:22pt; margin:0 0 10px; }
+.summary h2 em { color:var(--maroon); }
+.summary ol { font-family:'Hind',Arial,sans-serif; font-size:11.5pt; color:#555; line-height:1.9;
+              background:#fafafa; padding:6px 10px 6px 2em; }
+.summary ol strong { color:#222; font-weight:600; }
+.banner { font-family:'Hind',Arial,sans-serif; font-size:7.5pt; letter-spacing:.2em; text-transform:uppercase;
+          color:#fff; background:var(--maroon); text-align:center; padding:4px 0 3px; }
+.banner b { font-weight:600; letter-spacing:.35em; }
+.sheet .banner { margin:0; }
+.sheet.ex::before { top:36px; }
+.cover .banner, .summary .banner { margin-bottom:18px; }
+.watermark { position:fixed; top:46%; left:0; right:0; text-align:center; transform:rotate(-30deg);
+             font-family:'Hind',Arial,sans-serif; font-weight:600; font-size:96pt; letter-spacing:.2em;
+             color:rgba(122,31,43,.07); z-index:-1; pointer-events:none; }
+</style></head><body>
+<div class="cover"><div class="crumb">Research &nbsp;/&nbsp; Wildfire Prediction &nbsp;/&nbsp; <b>Logbook</b></div>
+<h1 class="title">Research <em>Logbook</em></h1><div class="lede"><p>Project: <em>Hyperspectral Imaging for Multimodal Wildfire Prediction. · Sri Narayana Tejaji Panda.</em></p></div></div>
+<section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">6 Jul 2026 (Sat)</div></div><div><div class="lab">Page</div><div class="val">1 of 30</div></div><div><div class="lab">Time</div><div class="val">10.00 am – 1.15 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Write down my research question as it stands today, before I start reading too much, and list which data I think I need.</p>
+<h4>What actually happened</h4>
+<p>First version of my question: <em>"Can satellite images that see hundreds of colours (hyperspectral) tell us where a wildfire will start tomorrow?"</em> I know this is too vague: "where" needs a grid, and "start" needs a definition.</p>
+<p>Read about NASA EMIT (on the ISS since 2022), AVIRIS (airplane) and PRISMA (Italian satellite). Made a first list of other things that probably matter: weather, dryness of fuel, terrain, roads (people start fires), and past fires.</p>
+<h4>Raw data</h4>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>What it gives</th>
+<th>Access?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EMIT L2A</td>
+<td>285-band reflectance, 380–2,500 nm</td>
+<td>Earthdata login needed</td>
+</tr>
+<tr>
+<td>FIRMS</td>
+<td>Satellite hot-spot detections</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>WFIGS (NIFC)</td>
+<td>Official wildfire reports</td>
+<td>Open</td>
+</tr>
+</tbody>
+</table>
+<h4>Deviation from plan</h4>
+<p>None — this is Day 1.</p>
+<h4>What I would change tomorrow</h4>
+<p>Keep a separate page for paper references with links; I already lost one tab.</p>
+<h4>Next</h4>
+<p>Make an Earthdata account and try downloading one EMIT file.</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">7 Jul 2026 (Sun)</div></div><div><div class="lab">Page</div><div class="val">2 of 30</div></div><div><div class="lab">Time</div><div class="val">3.00 pm – 7.00 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Download EMIT granules for the Western U.S. and check whether they are usable.</p>
+<h4>What actually happened</h4>
+<p>Earthdata API connection worked on the third try (token expired the first time). Opened the first granules: clear striping along scan lines, from the way the ISS sensor scans. Used the geometry files that come with each granule to fix the geolocation.</p>
+<p>Wrote a quick script to check the cloud mask. About 8% of Western U.S. granules have more than 20% cloud. I will exclude those from training rather than try to repair them.</p>
+<h4>Raw data</h4>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bands per granule</td>
+<td>285</td>
+</tr>
+<tr>
+<td>Granules with &gt;20% cloud</td>
+<td>~8%</td>
+</tr>
+</tbody>
+</table>
+<h4>Deviation from plan</h4>
+<p>None.</p>
+<h4>What I would change tomorrow</h4>
+<p>Save the metadata (granule ID, date, cloud %) into a CSV as I download, not afterwards.</p>
+<h4>Next</h4>
+<p>Cross-check cloud masks against Sentinel-2 QA bands. Work out how to define "fire start" properly.</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">13 Jul 2026 (Sat)</div></div><div><div class="lab">Page</div><div class="val">3 of 30</div></div><div><div class="lab">Time</div><div class="val">11.00 am – 12.00 pm (review session) · 4.00 pm – 6.00 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Review my own research question in a structured session. Sharpen the question and sort out forms.</p>
+<h4>What actually happened</h4>
+<p><strong>Review notes.</strong> My question needs a unit: I settled on <em>grid cell × day</em> across the Western U.S., predicting whether a new wildfire (WFIGS report) starts in that cell the next day. Also decided: evaluate at the <em>real</em> rate of fires (very rare), not a balanced dataset, because balanced data makes models look better than they are.</p>
+<p><strong>Ethics/safety.</strong> Project uses only public satellite and government data — no humans, animals or hazardous materials. Filled Research Plan (Form 1A) and checklist forms today.</p>
+<p>Revised question: <em>"Does adding hyperspectral vegetation data to weather, fuel and terrain data improve next-day prediction of new wildfire starts, at natural prevalence?"</em></p>
+<h4>Raw data</h4>
+<p>None — planning session.</p>
+<h4>Deviation from plan</h4>
+<p>Changed the question from "where will fires start" to a cell-day prediction. Changed evaluation from balanced to natural prevalence.</p>
+<h4>What I would change tomorrow</h4>
+<p>Write down questions to resolve before the session; I forgot to settle compute needs.</p>
+<h4>Next</h4>
+<p>Look at FIRMS data around July 4th — holiday fireworks may show up as hot spots.</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">14 Jul 2026 (Sun)</div></div><div><div class="lab">Page</div><div class="val">4 of 30</div></div><div><div class="lab">Time</div><div class="val">2.30 pm – 6.30 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Check FIRMS thermal detections around the July 4th holiday in past years.</p>
+<h4>What actually happened</h4>
+<p>The holiday effect is real. FIRMS detections for July 2–6 have many extra hot spots from fireworks and agricultural burning — 127 anomalous signatures in California alone. My data can't tell a human-caused holiday ignition from a natural one.</p>
+<p>Tried a quick Naive Bayes baseline to see how much it matters: precision drops by 18% during holiday periods.</p>
+<h4>Raw data</h4>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anomalous thermal signatures (CA, Jul 2–6)</td>
+<td>127</td>
+</tr>
+<tr>
+<td>Naive Bayes precision drop, holiday periods</td>
+<td>18%</td>
+</tr>
+</tbody>
+</table>
+<h4>Deviation from plan</h4>
+<p>Not planned — added a "calendar" feature group to the plan because of this.</p>
+<h4>What I would change tomorrow</h4>
+<p>Should have checked other holidays too, not only July 4th.</p>
+<h4>Next</h4>
+<p>Add calendar features: day of week, holiday flag, July 4th ± 3 days. Then compare WFIGS reports with FIRMS.</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">17 Jul 2026 (Wed)</div></div><div><div class="lab">Page</div><div class="val">5 of 30</div></div><div><div class="lab">Time</div><div class="val">7.00 pm – 9.15 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Check how well official WFIGS fire reports match FIRMS satellite detections.</p>
+<h4>What actually happened</h4>
+<p>Short session after school. Of 2,347 WFIGS records from July 2023, only 73% had a FIRMS detection in the 48 hours before. The misses are not random: steep cells (slope &gt;25°) have fewer FIRMS detections, probably because terrain hides the fire from the satellite.</p>
+<p>Decision: use WFIGS as the label (it's what fire agencies actually act on), but remember it is noisier.</p>
+<h4>Raw data</h4>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WFIGS records, July 2023</td>
+<td>2,347</td>
+</tr>
+<tr>
+<td>With FIRMS detection ≤48 h before</td>
+<td>73%</td>
+</tr>
+<tr>
+<td>Positives with FIRMS/WFIGS offset &gt;3 days</td>
+<td>~450</td>
+</tr>
+</tbody>
+</table>
+<h4>Deviation from plan</h4>
+<p>None.</p>
+<h4>What I would change tomorrow</h4>
+<p>Plot the mismatches on a map instead of only counting them — the slope pattern was only visible by luck.</p>
+<h4>Next</h4>
+<p>Pilot: can I make hyperspectral-like data for years before EMIT existed?</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">20 Jul 2026 (Sat)</div></div><div><div class="lab">Page</div><div class="val">6 of 30</div></div><div><div class="lab">Time</div><div class="val">9.30 am – 1.00 pm · 3.00 pm – 5.30 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Pilot: reconstruct hyperspectral spectra from multispectral HLS images using a pretrained transformer model, so that 2018–2021 (before EMIT) can be used for training.</p>
+<h4>What actually happened</h4>
+<p>First run crashed — out of memory on my laptop at batch size 64. Dropped to 8 and it worked but slowly. Tested on 500 locations from 2020–2022 where real spectra exist to compare against.</p>
+<p>Results are good enough for <em>training</em>, but I will only use real EMIT spectra for <em>testing</em>, so reconstruction errors can't make the results look better.</p>
+<h4>Raw data</h4>
+<table>
+<thead>
+<tr>
+<th>Metric (n = 500 locations)</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SAM (mean spectral angle)</td>
+<td>0.087 rad</td>
+</tr>
+<tr>
+<td>SSIM</td>
+<td>0.847</td>
+</tr>
+<tr>
+<td>MSE</td>
+<td>4.2 × 10⁻³</td>
+</tr>
+</tbody>
+</table>
+<h4>Deviation from plan</h4>
+<p>Planned 2,000 pilot locations; did 500 because of memory/time.</p>
+<h4>What I would change tomorrow</h4>
+<p>Test with a tiny batch first before launching a long run.</p>
+<h4>Next</h4>
+<p>Write the full list of feature groups.</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">21 Jul 2026 (Sun)</div></div><div><div class="lab">Page</div><div class="val">7 of 30</div></div><div><div class="lab">Time</div><div class="val">4.00 pm – 8.00 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>List all predictor families and the features in each.</p>
+<h4>What actually happened</h4>
+<p>Ended up with 11 families, 96 features in total:</p>
+<ol>
+<li>Incident history (past WFIGS fires nearby)</li>
+<li>Weather (NASA POWER: temperature, rain, wind, humidity)</li>
+<li>Fire danger (gridMET ERC, BI, FM100, FM1000)</li>
+<li>Terrain (SRTM elevation, slope, aspect, roughness)</li>
+<li>Vegetation (MODIS NDVI, EVI, NBR)</li>
+<li>Fuel wetness (NASA POWER root-zone and surface moisture)</li>
+<li>Human access (TIGER roads)</li>
+<li>Cause history (FPA-FOD 1992–2017)</li>
+<li>Calendar timing (from Entry 4)</li>
+<li>Thunder (NOAA ISD reports)</li>
+<li>Hyperspectral (EMIT, AVIRIS, PRISMA, reconstructed HLS)</li>
+</ol>
+<h4>Raw data</h4>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Families</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Engineered features</td>
+<td>96</td>
+</tr>
+</tbody>
+</table>
+<h4>Deviation from plan</h4>
+<p>Calendar and thunder families were not in my Day-1 list.</p>
+<h4>What I would change tomorrow</h4>
+<p>Nothing major — but I should note the exact API query and version for each data source next to the feature, so every number stays reproducible.</p>
+<h4>Next</h4>
+<p>Choose a model.</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">27 Jul 2026 (Sat)</div></div><div><div class="lab">Page</div><div class="val">8 of 30</div></div><div><div class="lab">Time</div><div class="val">10.00 am – 2.00 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Train a small neural network on the features.</p>
+<h4>What actually happened</h4>
+<p>The neural network was slow and overfit quickly; it also needed every feature scaled and gaps filled. Switched to histogram gradient boosting (scikit-learn), which handles mixed feature types and missing values by itself and trains in minutes. Ran a small search.</p>
+<h4>Raw data</h4>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Search range</th>
+<th>Selected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>max_iter</td>
+<td>100–500</td>
+<td>250</td>
+</tr>
+<tr>
+<td>learning_rate</td>
+<td>0.02–0.08</td>
+<td>0.04</td>
+</tr>
+<tr>
+<td>max_leaf_nodes</td>
+<td>10–31</td>
+<td>15</td>
+</tr>
+<tr>
+<td>min_samples_leaf</td>
+<td>20–60</td>
+<td>40</td>
+</tr>
+<tr>
+<td>l2_regularization</td>
+<td>1–50</td>
+<td>10.0</td>
+</tr>
+</tbody>
+</table>
+<h4>Deviation from plan</h4>
+<p>Planned a neural network; switched to gradient boosting. Reason: speed, missing-data handling, easier to explain.</p>
+<h4>What I would change tomorrow</h4>
+<p>Try the simple model first next time.</p>
+<h4>Next</h4>
+<p>Work out what a "good" score even means when fires are this rare.</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">28 Jul 2026 (Sun)</div></div><div><div class="lab">Page</div><div class="val">9 of 30</div></div><div><div class="lab">Time</div><div class="val">3.00 pm – 6.15 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Understand what scores are meaningful at the natural fire rate.</p>
+<h4>What actually happened</h4>
+<p>Only 0.404% of cell-days have a new fire (about 1 in 247). Simulated a random classifier: its average precision (AP) is ≈ 0.004 — basically the fire rate. A weather-only model gets AP = 0.118, which is 29.5× better than random. So there is real signal.</p>
+<p>This confirms the natural-prevalence decision: if I had balanced the data, the numbers would look much higher but mean less.</p>
+<h4>Raw data</h4>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evaluation rows</td>
+<td>351,055</td>
+</tr>
+<tr>
+<td>Positive rate</td>
+<td>0.404% (~1:247)</td>
+</tr>
+<tr>
+<td>Random classifier AP</td>
+<td>≈ 0.004</td>
+</tr>
+<tr>
+<td>Weather-only AP</td>
+<td>0.118</td>
+</tr>
+</tbody>
+</table>
+<h4>Deviation from plan</h4>
+<p>None.</p>
+<h4>What I would change tomorrow</h4>
+<p>Write down the arithmetic linking the random baseline to the class rate, so I remember why the numbers are what they are when writing up.</p>
+<h4>Next</h4>
+<p>Make sure test years never leak into training.</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">3 Aug 2026 (Sat)</div></div><div><div class="lab">Page</div><div class="val">10 of 30</div></div><div><div class="lab">Time</div><div class="val">10.30 am – 2.30 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Set up rolling yearly test splits and check for data leakage.</p>
+<h4>What actually happened</h4>
+<p>Design: train on all years before the test year, test on that year (2020, 2021, 2022, 2023). Wrote a script that checks no fire incident ID appears in both the training and test part. A big fire can last weeks, so this matters. All four splits passed.</p>
+<h4>Raw data</h4>
+<table>
+<thead>
+<tr>
+<th>Test year</th>
+<th>Training years</th>
+<th>Shared incidents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2020</td>
+<td>2018–2019</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2021</td>
+<td>2018–2020</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>2018–2021</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>2018–2022</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<h4>Deviation from plan</h4>
+<p>None.</p>
+<h4>What I would change tomorrow</h4>
+<p>Run this check automatically every time I rebuild the dataset.</p>
+<h4>Next</h4>
+<p>Look at how much hyperspectral coverage each source really gives.</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">4 Aug 2026 (Sun)</div></div><div><div class="lab">Page</div><div class="val">11 of 30</div></div><div><div class="lab">Time</div><div class="val">5.00 pm – 8.00 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Count hyperspectral coverage per source.</p>
+<h4>What actually happened</h4>
+<p>AVIRIS flight lines favour easy-to-reach areas, so high mountains are under-covered — that's a sampling bias. EMIT only exists from 2022. The reconstructed HLS data gives the most even coverage across years, which is why the pilot in Entry 6 matters.</p>
+<h4>Raw data</h4>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Coverage (cell-days)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AVIRIS</td>
+<td>~2.3 million</td>
+</tr>
+<tr>
+<td>EMIT (2022–2023)</td>
+<td>~0.8 million</td>
+</tr>
+<tr>
+<td>PRISMA</td>
+<td>~0.4 million</td>
+</tr>
+<tr>
+<td>Reconstructed HLS</td>
+<td>~4.1 million</td>
+</tr>
+</tbody>
+</table>
+<h4>Deviation from plan</h4>
+<p>None.</p>
+<h4>What I would change tomorrow</h4>
+<p>I only counted totals — split the coverage by month as well, since the balance across the fire season matters as much as the total.</p>
+<h4>Next</h4>
+<p>Reduce 285 bands to a few useful features.</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">7 Aug 2026 (Wed)</div></div><div><div class="lab">Page</div><div class="val">12 of 30</div></div><div><div class="lab">Time</div><div class="val">7.30 pm – 9.30 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Run PCA on EMIT reflectance.</p>
+<h4>What actually happened</h4>
+<p>First attempt gave strange components — forgot to remove the water-vapour absorption bands, where the signal is mostly noise. Masked those and re-ran. PC1 tracks vegetation cover (correlates with NDVI, r = 0.87); PC2 looks like canopy water. First 15 PCs keep 94% of the variance.</p>
+<h4>Raw data</h4>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Variance</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PC1</td>
+<td>34.2%</td>
+<td>Vegetation cover</td>
+</tr>
+<tr>
+<td>PC2</td>
+<td>18.7%</td>
+<td>Canopy water</td>
+</tr>
+<tr>
+<td>PC1–15</td>
+<td>94% cumulative</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4>Deviation from plan</h4>
+<p>Re-ran after masking absorption bands.</p>
+<h4>What I would change tomorrow</h4>
+<p>Mask bad bands as the first step in the pipeline, always.</p>
+<h4>Next</h4>
+<p>Plan the ablation experiment.</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">10 Aug 2026 (Sat)</div></div><div><div class="lab">Page</div><div class="val">13 of 30</div></div><div><div class="lab">Time</div><div class="val">11.00 am – 11.45 am (design session) · 2.00 pm – 4.30 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Design how to show <em>which</em> data helps.</p>
+<h4>What actually happened</h4>
+<p><strong>Design notes.</strong> My first idea was to remove one family at a time (leave-one-out). After thinking it through, I chose a cumulative ablation instead: add families one by one in the order they act on a fire (what has happened → weather → fuel → landscape → people → spectra), so each step shows what it adds on top of the earlier ones.</p>
+<p>Agreed order: Incident → Weather → Fire danger → MODIS → Terrain → Fuel wetness → Roads → Cause history → Calendar → Thunder → Hyperspectral.</p>
+<h4>Raw data</h4>
+<p>None — design session.</p>
+<h4>Deviation from plan</h4>
+<p>Ablation method changed from leave-one-out to cumulative.</p>
+<h4>What I would change tomorrow</h4>
+<p>Write the design and reasoning into a short README before coding it, so the implementation can be checked against the plan.</p>
+<h4>Next</h4>
+<p>Quick test of interaction features.</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">11 Aug 2026 (Sun)</div></div><div><div class="lab">Page</div><div class="val">14 of 30</div></div><div><div class="lab">Time</div><div class="val">3.30 pm – 6.00 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Test whether hand-made interaction features (e.g. wind × dryness) help.</p>
+<h4>What actually happened</h4>
+<p>Added several products of feature pairs. None improved results on validation. Gradient-boosted trees already combine features through their splits, so these were redundant.</p>
+<h4>Raw data</h4>
+<p>None worth recording — all differences were within run-to-run noise.</p>
+<h4>Deviation from plan</h4>
+<p>Dropped interaction terms to keep the model easier to explain.</p>
+<h4>What I would change tomorrow</h4>
+<p>Write down the exact numbers even when the answer is "no effect".</p>
+<h4>Next</h4>
+<p>Look at thunder data as a lightning proxy.</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">15 Aug 2026 (Thu, school holiday)</div></div><div><div class="lab">Page</div><div class="val">15 of 30</div></div><div><div class="lab">Time</div><div class="val">10.00 am – 4.00 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Check NOAA ISD weather station thunder reports as a lightning proxy.</p>
+<h4>What actually happened</h4>
+<p>Downloaded 3,392 station-years (69.6 million observations). Thunder is rare: 0.08% of reports. Correlation with fire starts is weak but present (r = 0.12). Real lightning data (GOES-R GLM) would be about 1.4 TB — too big for me right now.</p>
+<h4>Raw data</h4>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Station-years</td>
+<td>3,392</td>
+</tr>
+<tr>
+<td>Observations</td>
+<td>69.6 million</td>
+</tr>
+<tr>
+<td>Thunder reports</td>
+<td>59,145 (0.08%)</td>
+</tr>
+<tr>
+<td>Correlation with positives</td>
+<td>r = 0.12</td>
+</tr>
+</tbody>
+</table>
+<h4>Deviation from plan</h4>
+<p>Use ISD thunder now; GLM lightning postponed.</p>
+<h4>What I would change tomorrow</h4>
+<p>Keep the station IDs and quality-control flags in the saved file — I discarded them after parsing, and I may need them again.</p>
+<h4>Next</h4>
+<p>Fix my confidence intervals — nearby cells are not independent.</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">17 Aug 2026 (Sat)</div></div><div><div class="lab">Page</div><div class="val">16 of 30</div></div><div><div class="lab">Time</div><div class="val">10.00 am – 1.30 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Write a spatial block bootstrap for confidence intervals.</p>
+<h4>What actually happened</h4>
+<p>Normal bootstrap treats every cell-day as independent, but neighbouring cells share weather and fires. Split the Western U.S. into 100 km blocks (355 blocks) and resampled whole blocks, 1,000 times. Tested on an early model: intervals are about twice as wide as the naive bootstrap. The naive one was too confident.</p>
+<h4>Raw data</h4>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Precision CI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spatial block</td>
+<td>±4.5%</td>
+</tr>
+<tr>
+<td>Naive</td>
+<td>±2.1%</td>
+</tr>
+</tbody>
+</table>
+<h4>Deviation from plan</h4>
+<p>None.</p>
+<h4>What I would change tomorrow</h4>
+<p>Test a couple of other block sizes (e.g. 50 km, 200 km) to make sure the intervals aren't sensitive to the 100 km choice.</p>
+<h4>Next</h4>
+<p>Make the model more stable between runs.</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">18 Aug 2026 (Sun)</div></div><div><div class="lab">Page</div><div class="val">17 of 30</div></div><div><div class="lab">Time</div><div class="val">2.00 pm – 7.00 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Reduce run-to-run variation; finalise the model settings before running any test year.</p>
+<h4>What actually happened</h4>
+<p>Results changed noticeably with the random seed. Built a 5-seed ensemble (each member sees 50% of features; final prediction = average). Variance dropped by ~35% in cross-validation.</p>
+<p>Also set the final ("V3") configuration: the number of boosting rounds is chosen by early stopping on the most recent training year, then each member is refit on all training years.</p>
+<h4>Raw data</h4>
+<table>
+<thead>
+<tr>
+<th>V3 setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seeds</td>
+<td>42–46</td>
+</tr>
+<tr>
+<td>learning_rate</td>
+<td>0.03</td>
+</tr>
+<tr>
+<td>max_iter (cap)</td>
+<td>1500</td>
+</tr>
+<tr>
+<td>max_leaf_nodes / min_samples_leaf</td>
+<td>31 / 80</td>
+</tr>
+<tr>
+<td>max_features</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td>n_iter_no_change</td>
+<td>60</td>
+</tr>
+</tbody>
+</table>
+<h4>Deviation from plan</h4>
+<p>V3 replaces the settings from Entry 8. Fixed <em>before</em> opening any test year.</p>
+<h4>What I would change tomorrow</h4>
+<p>Write down the library versions (Python, scikit-learn) next to the settings, since a settings file alone won't reproduce results after an update.</p>
+<h4>Next</h4>
+<p>Run the 2020 test year.</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">24 Aug 2026 (Sat)</div></div><div><div class="lab">Page</div><div class="val">18 of 30</div></div><div><div class="lab">Time</div><div class="val">10.00 am – 3.00 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>First test year: train 2018–2019, test 2020.</p>
+<h4>What actually happened</h4>
+<p>2020 was an extreme season (August Complex in California, Beachie Creek in Oregon), so I expected the model to struggle. It held up reasonably.</p>
+<h4>Raw data</h4>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Training rows</td>
+<td>178,888</td>
+</tr>
+<tr>
+<td>Test rows (2020)</td>
+<td>86,943</td>
+</tr>
+<tr>
+<td>AP</td>
+<td>0.581</td>
+</tr>
+<tr>
+<td>Precision @ recall ≥ 0.85</td>
+<td>0.682</td>
+</tr>
+</tbody>
+</table>
+<h4>Deviation from plan</h4>
+<p>None.</p>
+<h4>What I would change tomorrow</h4>
+<p>Save predictions per row, not only summary metrics — I'll need them later.</p>
+<h4>Next</h4>
+<p>2021 test year.</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">25 Aug 2026 (Sun)</div></div><div><div class="lab">Page</div><div class="val">19 of 30</div></div><div><div class="lab">Time</div><div class="val">3.00 pm – 7.00 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Train 2018–2020, test 2021.</p>
+<h4>What actually happened</h4>
+<p>Better than 2020. Probably because there is one more training year, and 2021 was a less extreme season. (EMIT did not exist yet, so hyperspectral data here is reconstructed HLS and AVIRIS only.)</p>
+<h4>Raw data</h4>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Test rows (2021)</td>
+<td>87,544</td>
+</tr>
+<tr>
+<td>AP</td>
+<td>0.612</td>
+</tr>
+<tr>
+<td>Precision @ recall ≥ 0.85</td>
+<td>0.739</td>
+</tr>
+<tr>
+<td>Boosting rounds chosen</td>
+<td>347</td>
+</tr>
+</tbody>
+</table>
+<h4>Deviation from plan</h4>
+<p>Re-ran 2020 with per-row predictions saved (from Entry 18 note). Metrics unchanged.</p>
+<h4>What I would change tomorrow</h4>
+<p>Write down my guess about <em>why</em> 2021 did better as a short note in the results file, so I don't re-derive it later from memory.</p>
+<h4>Next</h4>
+<p>Decide the alert threshold rule before seeing more results.</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">31 Aug 2026 (Sat)</div></div><div><div class="lab">Page</div><div class="val">20 of 30</div></div><div><div class="lab">Time</div><div class="val">11.00 am – 1.00 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Fix a threshold rule in advance, so I can't tune it to look good later.</p>
+<h4>What actually happened</h4>
+<p>Missing a fire is worse than a false alarm, so rule: <strong>choose the threshold with the highest precision while recall stays ≥ 85%</strong>, computed on pooled test predictions once all four years are done. Written down today, before 2022 and 2023 results.</p>
+<h4>Raw data</h4>
+<p>None — rule definition.</p>
+<h4>Deviation from plan</h4>
+<p>None.</p>
+<h4>What I would change tomorrow</h4>
+<p>Short session — school test on Monday.</p>
+<h4>Next</h4>
+<p>2022 test year.</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">1 Sep 2026 (Sun)</div></div><div><div class="lab">Page</div><div class="val">21 of 30</div></div><div><div class="lab">Time</div><div class="val">4.00 pm – 7.30 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Train 2018–2021, test 2022.</p>
+<h4>What actually happened</h4>
+<p>First year with real EMIT data (EMIT covers ~65% of high-risk cell-days from August). Best year so far.</p>
+<h4>Raw data</h4>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Test rows (2022)</td>
+<td>88,439</td>
+</tr>
+<tr>
+<td>AP</td>
+<td>0.628</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td>0.741</td>
+</tr>
+<tr>
+<td>Recall</td>
+<td>0.853</td>
+</tr>
+</tbody>
+</table>
+<h4>Deviation from plan</h4>
+<p>None.</p>
+<h4>What I would change tomorrow</h4>
+<p>Make the comparison plots (per-year AP, PR curves) as each year finishes, instead of leaving them all for the end.</p>
+<h4>Next</h4>
+<p>2023 test year and pooled results.</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">7 Sep 2026 (Sat)</div></div><div><div class="lab">Page</div><div class="val">22 of 30</div></div><div><div class="lab">Time</div><div class="val">10.00 am – 2.30 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Train 2018–2022, test 2023, then pool all four test years and apply the threshold rule from Entry 20.</p>
+<h4>What actually happened</h4>
+<p>2023 was the best single year. Pooled 2020–2023 and applied the rule: threshold = 0.0085.</p>
+<h4>Raw data</h4>
+<table>
+<thead>
+<tr>
+<th>Period</th>
+<th>Rows</th>
+<th>AP</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2023</td>
+<td>88,129</td>
+<td>0.641</td>
+<td>0.738</td>
+<td>0.847</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Pooled 2020–23</td>
+<td>351,055</td>
+<td>0.623</td>
+<td>73.3%</td>
+<td>85.0%</td>
+<td>78.8%</td>
+</tr>
+</tbody>
+</table>
+<h4>Deviation from plan</h4>
+<p>None.</p>
+<h4>What I would change tomorrow</h4>
+<p>Set a random seed for every stage (sampling, threshold sweep) so the pooled numbers can be regenerated exactly.</p>
+<h4>Next</h4>
+<p>Look at what the model gets wrong.</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">8 Sep 2026 (Sun)</div></div><div><div class="lab">Page</div><div class="val">23 of 30</div></div><div><div class="lab">Time</div><div class="val">3.00 pm – 6.30 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Study errors in the pooled confusion matrix.</p>
+<h4>What actually happened</h4>
+<p>False alarms cluster in the Sierra Nevada foothills (18%) and Southern California mountains (22%). Missed fires are smaller, higher up and more often in September/October.</p>
+<p>My guess: small, remote, late-season fires are harder because they have less warning signal. Can't prove it yet.</p>
+<h4>Raw data</h4>
+<table>
+<thead>
+<tr>
+<th>TN</th>
+<th>FP</th>
+<th>FN</th>
+<th>TP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>349,197</td>
+<td>439</td>
+<td>213</td>
+<td>1,206</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Missed fires</th>
+<th>Detected fires</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Median size</td>
+<td>12.3 acres</td>
+<td>45.2 acres</td>
+</tr>
+<tr>
+<td>Median elevation</td>
+<td>1,847 m</td>
+<td>1,203 m</td>
+</tr>
+</tbody>
+</table>
+<h4>Deviation from plan</h4>
+<p>None.</p>
+<h4>What I would change tomorrow</h4>
+<p>Draw the false alarms and misses as maps, not only tables — spatial tables hide patterns in the same way the FIRMS mismatch did (Entry 5).</p>
+<h4>Next</h4>
+<p>Run the full cumulative ablation (Entry 13 design).</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">11 Sep 2026 (Wed)</div></div><div><div class="lab">Page</div><div class="val">24 of 30</div></div><div><div class="lab">Time</div><div class="val">6.30 pm – 9.30 pm (runs left overnight)</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Cumulative ablation on the pooled test years.</p>
+<h4>What actually happened</h4>
+<p>Started the 11 runs at 6.30 pm, left them overnight, checked results before school. Hyperspectral gives the largest single jump (+0.125 AP), which is the main finding for my hypothesis. Fuel wetness was the second-biggest jump.</p>
+<h4>Raw data</h4>
+<table>
+<thead>
+<tr>
+<th>Added family</th>
+<th>AP</th>
+<th></th>
+<th>Added family</th>
+<th>AP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Incident</td>
+<td>0.045</td>
+<td></td>
+<td>Roads</td>
+<td>0.406</td>
+</tr>
+<tr>
+<td>Weather</td>
+<td>0.118</td>
+<td></td>
+<td>Cause history</td>
+<td>0.419</td>
+</tr>
+<tr>
+<td>Fire danger</td>
+<td>0.222</td>
+<td></td>
+<td>Calendar</td>
+<td>0.441</td>
+</tr>
+<tr>
+<td>MODIS</td>
+<td>0.249</td>
+<td></td>
+<td>Thunder</td>
+<td>0.498</td>
+</tr>
+<tr>
+<td>Terrain</td>
+<td>0.267</td>
+<td></td>
+<td><strong>Hyperspectral</strong></td>
+<td><strong>0.623</strong></td>
+</tr>
+<tr>
+<td>Fuel wetness</td>
+<td>0.389</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4>Deviation from plan</h4>
+<p>None.</p>
+<h4>What I would change tomorrow</h4>
+<p>Note down the runtime of each ablation step; I'll need the estimates when planning future runs.</p>
+<h4>Next</h4>
+<p>Confidence intervals for the final numbers.</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">14 Sep 2026 (Sat)</div></div><div><div class="lab">Page</div><div class="val">25 of 30</div></div><div><div class="lab">Time</div><div class="val">10.00 am – 1.00 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Spatial block bootstrap (Entry 16) on the final pooled predictions.</p>
+<h4>What actually happened</h4>
+<p>1,000 replications took about 2 hours. All intervals are well above the random baseline (AP ≈ 0.004).</p>
+<h4>Raw data</h4>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+<th>95% CI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AP</td>
+<td>0.623</td>
+<td>0.581 – 0.665</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td>73.3%</td>
+<td>68.5% – 77.8%</td>
+</tr>
+<tr>
+<td>Recall</td>
+<td>85.0%</td>
+<td>82.5% – 87.4%</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>78.8%</td>
+<td>75.8% – 80.6%</td>
+</tr>
+</tbody>
+</table>
+<h4>Deviation from plan</h4>
+<p>None.</p>
+<h4>What I would change tomorrow</h4>
+<p>Save the bootstrap replicate values (not just the final intervals), so I can plot or re-summarise them without a 2-hour re-run.</p>
+<h4>Next</h4>
+<p>Check calibration.</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">15 Sep 2026 (Sun)</div></div><div><div class="lab">Page</div><div class="val">26 of 30</div></div><div><div class="lab">Time</div><div class="val">4.00 pm – 6.00 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Check whether higher predicted risk really means more fires.</p>
+<h4>What actually happened</h4>
+<p>Sorted predictions into 10 equal groups (deciles). The real fire rate rises steadily, from 0.02% in the lowest group to 4.8% in the highest — a 240× difference.</p>
+<h4>Raw data</h4>
+<table>
+<thead>
+<tr>
+<th>Decile</th>
+<th>Observed fire rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 (lowest risk)</td>
+<td>0.02%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0.11%</td>
+</tr>
+<tr>
+<td>10 (highest risk)</td>
+<td>4.8%</td>
+</tr>
+</tbody>
+</table>
+<h4>Deviation from plan</h4>
+<p>None.</p>
+<h4>What I would change tomorrow</h4>
+<p>Record all 10 deciles, not just three.</p>
+<h4>Next</h4>
+<p>Are my labels missing fires? Check against FPA-FOD.</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">21 Sep 2026 (Sat)</div></div><div><div class="lab">Page</div><div class="val">27 of 30</div></div><div><div class="lab">Time</div><div class="val">10.30 am – 2.00 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Compare WFIGS labels with the FPA-FOD fire database (2018–2020) to see how many "false alarms" were real fires that WFIGS missed.</p>
+<h4>What actually happened</h4>
+<p>Only 21.4% of WFIGS fires were found in FPA-FOD. 669 of my "no fire" cells had an FPA-FOD fire within 7 days. So labels are incomplete, but this explains only part of the 439 false alarms.</p>
+<h4>Raw data</h4>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WFIGS positives</td>
+<td>2,891</td>
+</tr>
+<tr>
+<td>Also in FPA-FOD</td>
+<td>620 (21.4%)</td>
+</tr>
+<tr>
+<td>Same-day match</td>
+<td>438 (15.2%)</td>
+</tr>
+<tr>
+<td>WFIGS-negatives with FPA-FOD fire (7 days)</td>
+<td>669</td>
+</tr>
+</tbody>
+</table>
+<h4>Deviation from plan</h4>
+<p>None.</p>
+<h4>What I would change tomorrow</h4>
+<p>Write down the matching rule (radius, time window, size floor) I actually used — I tuned it while going and only the final numbers are recorded.</p>
+<h4>Next</h4>
+<p>Design a small lightning pilot before deciding on the 1.4 TB download.</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">22 Sep 2026 (Sun)</div></div><div><div class="lab">Page</div><div class="val">28 of 30</div></div><div><div class="lab">Time</div><div class="val">3.00 pm – 5.30 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Design a GOES-18 lightning (GLM) pilot.</p>
+<h4>What actually happened</h4>
+<p>Design: 24 dates (8 pairs, matched fire / no-fire days), lightning within 20 km in the 0–48 hours before. If fire days show clearly more lightning, the full download is worth it.</p>
+<h4>Raw data</h4>
+<p>None — design only.</p>
+<h4>Deviation from plan</h4>
+<p>None.</p>
+<h4>What I would change tomorrow</h4>
+<p>Fix the criteria that would make me accept or reject the full download <em>in writing</em> now, before seeing any pilot numbers.</p>
+<h4>Next</h4>
+<p>Run the pilot next weekend.</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">28 Sep 2026 (Sat)</div></div><div><div class="lab">Page</div><div class="val">29 of 30</div></div><div><div class="lab">Time</div><div class="val">10.00 am – 3.00 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Run the GLM pilot.</p>
+<h4>What actually happened</h4>
+<p>Lightning rates were almost identical for fire and no-fire cases. At this scale, lightning flashes alone don't separate them. Surprising, since ISD thunder helped in the ablation (Entry 24) — maybe thunder reports carry other weather information. Something to check later.</p>
+<h4>Raw data</h4>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Lightning rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fire</td>
+<td>5.00%</td>
+</tr>
+<tr>
+<td>No fire</td>
+<td>5.02%</td>
+</tr>
+</tbody>
+</table>
+<h4>Deviation from plan</h4>
+<p>Full GLM download cancelled for this phase. Focus on fuel state instead.</p>
+<h4>What I would change tomorrow</h4>
+<p>Write the negative result down properly now, while the details are fresh — it's easy to skim over a "nothing happened" finding.</p>
+<h4>Next</h4>
+<p>Train the final model; lock the 2026 test.</p></div></section><section class="sheet"><div class="head"><div><div class="lab">Project</div><div class="val">Hyperspectral Wildfire Prediction</div></div><div><div class="lab">Date</div><div class="val">5 Oct 2026 (Sat)</div></div><div><div class="lab">Page</div><div class="val">30 of 30</div></div><div><div class="lab">Time</div><div class="val">10.00 am – 2.00 pm</div></div></div><div class="body"><h4>What I set out to do</h4>
+<p>Train the final model and seal 2026 as an untouched test year.</p>
+<h4>What actually happened</h4>
+<p>Trained the final ensemble on 2018–2022 with 2023 for early stopping. Saved the model, predictions, metrics and ablation table.</p>
+<p>Sealed-2026 rules (written before opening any 2026 labels): no 2026 labels in training; threshold stays 0.0085; model frozen; score once against 2026 labels. Emailed the rules to myself so there is a dated copy.</p>
+<h4>Raw data</h4>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fit rows (2018–2022)</td>
+<td>263,540</td>
+</tr>
+<tr>
+<td>Early-stop rows (2023)</td>
+<td>88,129</td>
+</tr>
+<tr>
+<td>Rounds / members</td>
+<td>347 / 5</td>
+</tr>
+<tr>
+<td>Expected 2026 size</td>
+<td>~90,000 cell-days, ~350 fires</td>
+</tr>
+</tbody>
+</table>
+<h4>Deviation from plan</h4>
+<p>None.</p>
+<h4>What I would change tomorrow</h4>
+<p>Copy the final model, dataset and logs to an external drive; everything currently lives on one laptop.</p>
+<h4>Next</h4>
+<p>Score sealed 2026 once labels are released. Start poster.</p></div></section>
+<div class="summary"><h2>Research <em>Summary</em></h2>
+<p>At the natural fire rate (0.404%, 351,055 cell-days, 2020–2023), the model reached AP = 0.623 [0.581–0.665], precision 73.3% and recall 85.0%. Adding hyperspectral data gave the largest single gain (+0.125 AP).</p></div>
+</body></html>

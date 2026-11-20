@@ -1,0 +1,106 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wildfire-prediction"
+version = "1.0.0"
+description = "Multimodal Wildfire Prediction Using Hyperspectral Satellite and Airborne Imagery"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Research Team", email = "research@example.edu"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Atmospheric Science",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "scipy>=1.10.0",
+    "scikit-learn>=1.3.0",
+    "rasterio>=1.3.8",
+    "geopandas>=0.13.0",
+    "shapely>=2.0.0",
+    "xarray>=2023.06.0",
+    "rioxarray>=0.14.0",
+    "pyproj>=3.6.0",
+    "matplotlib>=3.7.0",
+    "seaborn>=0.12.0",
+    "joblib>=1.3.0",
+    "pyyaml>=6.0",
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "python-dotenv>=1.0.0",
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=4.9.0",
+    "netcdf4>=1.6.0",
+    "h5py>=3.9.0",
+]
+
+[project.optional-dependencies]
+pytorch = ["torch>=2.0.0", "torchvision>=0.15.0"]
+earthengine = ["earthengine-api>=0.1.350"]
+cuda = ["torch>=2.0.0", "torchvision>=0.15.0"]
+dev = [
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "mypy>=1.5.0",
+    "pre-commit>=3.4.0",
+    "jupyter>=1.0.0",
+    "ipykernel>=6.25.0",
+]
+
+[project.urls]
+Repository = "https://github.com/example/wildfire-prediction"
+Issues = "https://github.com/example/wildfire-prediction/issues"
+
+[project.scripts]
+wildfire-download = "wildfire_prediction.scripts.01_download_data:main"
+wildfire-preprocess = "wildfire_prediction.scripts.02_preprocess_data:main"
+wildfire-features = "wildfire_prediction.scripts.04_generate_features:main"
+wildfire-train = "wildfire_prediction.scripts.07_train_models:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_functions = "test_*"
+addopts = "-v --tb=short"
+filterwarnings = [
+    "ignore::UserWarning:rasterio",
+    "ignore::DeprecationWarning:geopandas",
+]
+
+[tool.coverage.run]
+source = ["src/wildfire_prediction"]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+]

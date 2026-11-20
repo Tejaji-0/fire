@@ -1,0 +1,51 @@
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: Hyperspectral_Imaging_for_Multimodal_Wildfire_Prediction.aux
+Reallocating 'name_of_file' (item size: 1) to 9 items.
+The style file: unsrtnat.bst
+Reallocating 'name_of_file' (item size: 1) to 11 items.
+Database file #1: references.bib
+Warning--entry type for "short2022" isn't style-file defined
+--line 107 of file references.bib
+You've used 17 entries,
+            2481 wiz_defined-function locations,
+            653 strings with 7438 characters,
+and the built_in function-call counts, 5707 in all, are:
+= -- 492
+> -- 259
+< -- 14
++ -- 110
+- -- 76
+* -- 368
+:= -- 923
+add.period$ -- 63
+call.type$ -- 17
+change.case$ -- 34
+chr.to.int$ -- 17
+cite$ -- 17
+duplicate$ -- 276
+empty$ -- 552
+format.name$ -- 98
+if$ -- 1214
+int.to.chr$ -- 1
+int.to.str$ -- 18
+missing$ -- 8
+newline$ -- 105
+num.names$ -- 51
+pop$ -- 159
+preamble$ -- 1
+purify$ -- 17
+quote$ -- 0
+skip$ -- 193
+stack$ -- 0
+substring$ -- 183
+swap$ -- 34
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 119
+warning$ -- 0
+while$ -- 45
+width$ -- 0
+write$ -- 243
+(There was 1 warning)

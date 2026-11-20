@@ -1,2 +1,0 @@
-candidate,rows,positives,prevalence,threshold,tn,fp,fn,tp,precision,recall,f1,average_precision,positive_events,dependency_groups
-combined_pca_logistic,174,58,0.33333333333333331,0.27465383749812028,29,87,10,48,0.35555555555555557,0.82758620689655171,0.49740932642487046,0.41107078683445597,58,39

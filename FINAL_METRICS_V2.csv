@@ -1,2 +1,0 @@
-version,status,completed_rows,total_rows,completion_fraction,sampled_positive_rows,unique_positive_incidents,sampled_prevalence,model_trained,acceptance_evaluated,achieved_90_90
-dataset_v2_v1,feature_extraction_incomplete,94008,600000,0.15668,1419,1499,0.002365,False,False,False

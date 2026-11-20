@@ -1,0 +1,119 @@
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Claverie et~al.(2018)Claverie, Ju, Masek, Dungan, Vermote, Roger,
+  Skakun, and Justice]{claverie2018}
+Martin Claverie, Junchang Ju, Jeffrey~G. Masek, Jennifer~L. Dungan, Eric~F.
+  Vermote, Jean-Claude Roger, Sergii~V. Skakun, and Christopher Justice.
+\newblock The harmonized landsat and sentinel-2 surface reflectance data set.
+\newblock \emph{Remote Sensing of Environment}, 219:\penalty0 145--161, 2018.
+\newblock \doi{10.1016/j.rse.2018.09.002}.
+
+\bibitem[{NASA Jet Propulsion Laboratory}(2023)]{emit_dataset}
+{NASA Jet Propulsion Laboratory}.
+\newblock Emit l2a reflectance dataset, version 1, 2023.
+\newblock URL \url{https://earth.jpl.nasa.gov/emit/data/data-portal/}.
+\newblock Accessed 2026-10-11.
+
+\bibitem[{Italian Space Agency (ASI)}(2023)]{prisma_dataset}
+{Italian Space Agency (ASI)}.
+\newblock Prisma hyperspectral data, 2023.
+\newblock URL \url{https://prisma.asi.it/}.
+\newblock Accessed 2026-10-11.
+
+\bibitem[Gonzalez et~al.(2025)Gonzalez, Albrecht, Braham, Lambhate, Almeida,
+  Fraccaro, Blumenstiel, Brunschwiler, and Bangalore]{multispectral_to_hyper}
+Ruben Gonzalez, Conrad~M. Albrecht, Nassim Ait~Ali Braham, Devyani Lambhate,
+  Joao Lucas de~Sousa Almeida, Paolo Fraccaro, Benedikt Blumenstiel, Thomas
+  Brunschwiler, and Ranjini Bangalore.
+\newblock Multispectral to hyperspectral using pretrained foundational model.
+\newblock \emph{arXiv preprint}, arXiv:2502.19451, 2025.
+\newblock URL \url{https://arxiv.org/abs/2502.19451}.
+
+\bibitem[Saito and Rehmsmeier(2015)]{saito2015}
+Takaya Saito and Marc Rehmsmeier.
+\newblock The precision-recall plot is more informative than the roc plot when
+  evaluating binary classifiers on imbalanced datasets.
+\newblock \emph{PLOS ONE}, 10\penalty0 (3):\penalty0 e0118432, 2015.
+\newblock \doi{10.1371/journal.pone.0118432}.
+
+\bibitem[{NASA Earth Science Data and Information System}(2026)]{firms}
+{NASA Earth Science Data and Information System}.
+\newblock Fire information for resource management system (firms), 2026.
+\newblock URL \url{https://firms.modaps.eosdis.nasa.gov/}.
+\newblock Accessed 2026-10-11.
+
+\bibitem[Abatzoglou(2013)]{abatzoglou2013}
+John~T. Abatzoglou.
+\newblock Development of gridded surface meteorological data for ecological
+  applications and modelling.
+\newblock \emph{International Journal of Climatology}, 33:\penalty0 121--131,
+  2013.
+\newblock \doi{10.1002/joc.3413}.
+
+\bibitem[{NASA Jet Propulsion Laboratory}(2024)]{aviris}
+{NASA Jet Propulsion Laboratory}.
+\newblock Aviris: Airborne visible/infrared imaging spectrometer, 2024.
+\newblock URL \url{https://aviris.jpl.nasa.gov/}.
+\newblock Accessed 2026-10-11.
+
+\bibitem[Pedregosa et~al.(2011)]{pedregosa2011}
+Fabian Pedregosa et~al.
+\newblock Scikit-learn: Machine learning in python.
+\newblock \emph{Journal of Machine Learning Research}, 12:\penalty0 2825--2830,
+  2011.
+
+\bibitem[{National Interagency Fire Center}(2026)]{wfigs}
+{National Interagency Fire Center}.
+\newblock Wfigs fire incident locations historic, 2026.
+\newblock URL \url{https://data-nifc.opendata.arcgis.com/}.
+\newblock ArcGIS item 11518e416b6d43cba432ab6aa022b2e4; accessed 2026-10-11.
+
+\bibitem[{NASA Langley Research Center}(2025)]{power}
+{NASA Langley Research Center}.
+\newblock Nasa power prediction of worldwide energy resources, 2025.
+\newblock URL \url{https://power.larc.nasa.gov/}.
+\newblock Accessed 2026-10-11.
+
+\bibitem[Farr et~al.(2007)]{farr2007}
+Tom~G. Farr et~al.
+\newblock The shuttle radar topography mission.
+\newblock \emph{Reviews of Geophysics}, 45\penalty0 (2), 2007.
+\newblock \doi{10.1029/2005RG000183}.
+
+\bibitem[Didan(2021)]{didan2021}
+Kamel Didan.
+\newblock Modis/terra vegetation indices 16-day l3 global 1 km sin grid v061,
+  2021.
+
+\bibitem[{U.S. Census Bureau}(2018)]{tiger}
+{U.S. Census Bureau}.
+\newblock Tiger/line shapefiles, 2018.
+\newblock URL
+  \url{https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html}.
+\newblock Accessed 2026-10-11.
+
+\bibitem[Short(2022)]{short2022}
+Karen~C. Short.
+\newblock Spatial wildfire occurrence data for the united states, 1992--2020:
+  Sixth edition, 2022.
+
+\bibitem[Smith et~al.(2011)Smith, Lott, and Vose]{smith2011}
+Adam Smith, Neal Lott, and Russell Vose.
+\newblock The integrated surface database: Recent developments and
+  partnerships.
+\newblock \emph{Bulletin of the American Meteorological Society}, 92:\penalty0
+  704--708, 2011.
+\newblock \doi{10.1175/2011BAMS3015.1}.
+
+\bibitem[Goodman et~al.(2013)]{goodman2013}
+Steven~J. Goodman et~al.
+\newblock The goes-r geostationary lightning mapper.
+\newblock \emph{Atmospheric Research}, 125--126:\penalty0 34--49, 2013.
+\newblock \doi{10.1016/j.atmosres.2013.01.006}.
+
+\end{thebibliography}

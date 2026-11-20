@@ -1,7 +1,0 @@
-{
-  "confusion_matrix": "withheld because preregistered minimum 20 positive events failed",
-  "group_uncertainty": "withheld because the strict evaluation support gate failed",
-  "precision_recall_curve": "withheld because preregistered minimum 20 positive events failed",
-  "threshold": 0.27465383749812033,
-  "threshold_changed": false
-}

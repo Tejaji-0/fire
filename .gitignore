@@ -286,3 +286,8 @@ data/processed/*
 !data/processed/emit_onset/**
 !data/processed/independent_holdout_v1/
 !data/processed/independent_holdout_v1/**
+
+# Web demo
+web/node_modules/
+!web/src/lib/
+data/live_cache/

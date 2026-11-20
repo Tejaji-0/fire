@@ -1,9 +1,0 @@
-{
-  "experiment_id":"isd_thunder_pilot_v1",
-  "source":{"provider":"NOAA NCEI Global Hourly Integrated Surface Database","base_url":"https://noaa-global-hourly-pds.s3.amazonaws.com","year":2023,"weather_columns":["AW1","AW2","MW1"],"thunder_codes":[13,17,29,91,92,93,94,95,96,97,98,99]},
-  "stations":["72033900121","72063500221","69015093121","72019300117","72038500419","72052803064","72032204129","72036904135","72667624087","72676494163","72041100137","72097600345","72054900171","72074100269","72020200118","72036524267","72056724180","72470093141","72025400119","72027294282","72034594086","72051724165"],
-  "selection":"two lexicographically earliest stations per state with ICAO, known WBAN, and continuous inventory dates through 2018-2023",
-  "output_root":"artifacts/isd_thunder_pilot_v1",
-  "interpretation":"timestamped station thunder reports, not event-level lightning detections",
-  "forbidden":{"acceptance_2024":true,"acceptance_2025":true,"south_africa":true,"call_thunder_lightning_event":true,"performance_claim":true}
-}
