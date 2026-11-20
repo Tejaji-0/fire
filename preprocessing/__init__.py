@@ -1,6 +1,3 @@
-"""Preprocessing module for wildfire data.
-"""
-
 from .spatial_grid import SpatialGrid
 from .temporal_alignment import TemporalAligner
 from .cloud_masking import CloudMasker
@@ -10,7 +7,6 @@ from .incident_cleaning import IncidentCleaner
 from .label_generation import LabelGenerator
 from .opportunity_sampling import OpportunitySampler
 from .data_quality import DataQuality
-
 __all__ = [
     'SpatialGrid',
     'TemporalAligner',

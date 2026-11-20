@@ -1,19 +1,4 @@
-﻿"""
-Hyperspectral processing module for wildfire prediction.
-
-Processors for multiple hyperspectral sensors:
-    - AVIRIS: Airborne, 224-425 bands
-    - EMIT: ISS, 285 bands
-    - PRISMA: Satellite, 239 bands
-    - HLS: Harmonized Landsat-Sentinel
-
-Spectral analysis tools:
-    - Indices: NDVI, NBR, MSI, NDMI, SAVI
-    - PCA: Dimensionality reduction
-    - Quality: SNR, noise estimation
-    - Reconstruction: Gap filling, interpolation
-"""
-
+﻿
 from .aviris_processor import AVIRISProcessor, process_aviris_directory
 from .emit_processor import EMITProcessor, batch_process_emit
 from .prisma_processor import PrismaProcessor, batch_process_prisma
@@ -34,7 +19,6 @@ from .reconstruction_evaluation import (
     reconstruction_metrics,
     evaluate_band_wise
 )
-
 __all__ = [
     'AVIRISProcessor',
     'EMITProcessor',

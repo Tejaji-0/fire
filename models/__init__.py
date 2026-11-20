@@ -1,5 +1,3 @@
-"""Models module."""
-
 from .baseline_model import BaselineModel
 from .logistic_model import LogisticModel
 from .gradient_boosting import XGBoostModel
@@ -10,7 +8,6 @@ from .threshold_optimizer import ThresholdOptimizer
 from .model_trainer import ModelTrainer
 from .model_loader import ModelLoader
 from .model_registry import ModelRegistry
-
 __all__ = [
     'BaselineModel',
     'LogisticModel',

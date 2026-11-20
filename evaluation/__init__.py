@@ -1,5 +1,3 @@
-"""Evaluation module."""
-
 from .metrics import calculate_metrics, calculate_classification_metrics
 from .confusion_matrix import ConfusionMatrix
 from .bootstrap import BootstrapEvaluator
@@ -11,7 +9,6 @@ from .acceptance_test import AcceptanceTest
 from .results_export import ResultsExporter
 from .leakage_audit import LeakageAuditor
 from .precision_recall import calculate_pr_metrics
-
 __all__ = [
     'calculate_metrics',
     'calculate_classification_metrics',
