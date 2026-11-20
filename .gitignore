@@ -5,7 +5,7 @@ __pycache__/
 
 # C extensions
 *.so
-
+.tools/
 # Distribution / packaging
 .Python
 build/
@@ -47,6 +47,7 @@ nosetests.xml
 coverage.xml
 *.cover
 *.py.cover
+*.lcov
 .hypothesis/
 .pytest_cache/
 cover/
@@ -94,7 +95,7 @@ ipython_config.py
 #   install all needed dependencies.
 # Pipfile.lock
 
-# UV
+# uv
 #   Similar to Pipfile.lock, it is generally recommended to include uv.lock in version control.
 #   This is especially recommended for binary packages to ensure reproducibility, and is more
 #   commonly ignored for libraries.
@@ -122,13 +123,14 @@ ipython_config.py
 # pixi.lock
 #   Pixi creates a virtual environment in the .pixi directory, just like venv module creates one
 #   in the .venv directory. It is recommended not to include this directory in version control.
-.pixi
+.pixi/*
+!.pixi/config.toml
 
 # PEP 582; used by e.g. github.com/David-OConnor/pyflow and github.com/pdm-project/pdm
 __pypackages__/
 
 # Celery stuff
-celerybeat-schedule
+celerybeat-schedule*
 celerybeat.pid
 
 # Redis
@@ -151,12 +153,14 @@ activemq-data/
 .env
 .envrc
 .venv
-.tools/
 env/
 venv/
 ENV/
 env.bak/
 venv.bak/
+
+# Conda environments
+conda-meta/
 
 # Spyder project settings
 .spyderproject
@@ -165,7 +169,7 @@ venv.bak/
 # Rope project settings
 .ropeproject
 
-# mkdocs documentation
+# mkdocs/Zensical documentation
 /site
 
 # mypy
@@ -196,10 +200,10 @@ cython_debug/
 .abstra/
 
 # Visual Studio Code
-#   Visual Studio Code specific template is maintained in a separate VisualStudioCode.gitignore 
-#   that can be found at https://github.com/github/gitignore/blob/main/Global/VisualStudioCode.gitignore
-#   and can be added to the global gitignore or merged into this file. However, if you prefer, 
-#   you could uncomment the following to ignore the entire vscode folder
+#   Visual Studio Code specific template is maintained in a separate VisualStudioCode.gitignore that
+#   can be found at https://github.com/github/gitignore/blob/main/Global/VisualStudioCode.gitignore
+#   and can be added to the global gitignore or merged into this file. However, if you prefer, you
+#   could uncomment the following to ignore the entire vscode folder
 # .vscode/
 # Temporary file for partial code execution
 tempCodeRunnerFile.py
@@ -217,77 +221,4 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-
-# Local remote-sensing data, model checkpoints, and rendered experiment outputs.
-lightning_logs/
-data/
-real_data_export/
-*.ckpt
-*.pth
-isef_final_performance_metrics.csv
-isef_visualization_dashboard.png
-file.png
-real_data_export/*.csv
-real_data_export/*.json
-real_data_export/*.md
-real_data_export/*.html
-real_data_export/*.png
-real_data_export/operational_threshold_sweep.csv
-real_data_export/operational_calibration_manifest.json
-real_data_export/deployment_readiness.json
-real_data_export/deployment_dataset_validation.json
-real_data_export/operational_inference/
-model_test_runs/
-model_test_uploads/
-
-# Retain reproducible pipeline source and canonical ISEF artifacts.
-!data/
-data/*
-!data/__init__.py
-!data/pipeline/
-!data/pipeline/*.py
-!artifacts/
-!artifacts/models/
-!artifacts/models/*.ckpt
-!artifacts/*.json
-!artifacts/*.png
-
-# Canonical event-first release evidence; model binaries are release assets.
-artifacts/**/*.joblib
-artifacts/**/*.cbm
-artifacts/**/training/
-*.sqlite
-*.sqlite-wal
-*.sqlite-shm
-*.db
-*.partial
-!artifacts/event_first_onset/evaluation.json
-!artifacts/event_first_onset/feasibility.json
-!artifacts/event_first_onset/production_readiness.json
-!artifacts/event_first_onset/test_predictions.csv
-!artifacts/event_first_onset/test_label_exclusions.json
-!artifacts/event_first_onset/poster.pdf
-!artifacts/event_first_onset/poster.png
-
-# Git LFS canonical release payload. Raw archives remain excluded above.
-!artifacts/event_first_onset/
-!artifacts/event_first_onset/**
-!artifacts/final_optimization_v1/
-!artifacts/final_optimization_v1/**
-!artifacts/final_optimization_v2/
-!artifacts/final_optimization_v2/**
-!artifacts/independent_holdout_v1/
-!artifacts/independent_holdout_v1/**
-!data/processed/
-data/processed/*
-!data/processed/event_first_onset/
-!data/processed/event_first_onset/**
-!data/processed/emit_onset/
-!data/processed/emit_onset/**
-!data/processed/independent_holdout_v1/
-!data/processed/independent_holdout_v1/**
-
-# Web demo
-web/node_modules/
-!web/src/lib/
-data/live_cache/
+/data
