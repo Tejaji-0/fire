@@ -1,0 +1,11 @@
+# Runtime dependencies for the demo API (api/). Versions pinned to match the
+# scikit-learn version the .joblib models were saved with.
+scikit-learn==1.9.1
+numpy==2.2.6
+pandas==2.3.1
+pyarrow==21.0.0
+joblib==1.6.0
+requests==2.32.4
+fastapi==0.116.1
+pydantic==2.11.7
+uvicorn[standard]==0.35.0

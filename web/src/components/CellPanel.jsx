@@ -98,8 +98,9 @@ export function CellPanel({ replay, index, threshold, api, onClose }) {
           <div className="mt-2 rounded border border-dashed border-[#2a3a50] p-3 text-xs text-[var(--color-muted)]">
             {api === 'checking' ? 'Connecting to model API…' : (
               <>
-                The live model API is offline. Start it from the repo root to re-score this cell under different conditions:
-                <code className="mt-2 block rounded bg-black/40 px-2 py-1.5 font-mono text-[11px] text-[var(--color-text)]">py -3.13 -m uvicorn api.main:app --port 8000</code>
+                What-if re-scoring needs the Python model API, which isn't running here (the hosted demo is static).
+                To try it, clone the repo and start the API from the repo root:
+                <code className="mt-2 block rounded bg-black/40 px-2 py-1.5 font-mono text-[11px] text-[var(--color-text)]">python -m uvicorn api.main:app --port 8000</code>
               </>
             )}
           </div>

@@ -9,6 +9,14 @@ import { fmtPct } from './lib/replay';
 import { FIRE, ORANGE, ORANGE_RAMP_CSS, probRGB } from './lib/color';
 
 const API_CMD = 'py -3.13 -m uvicorn api.main:app --port 8000';
+// Saved forecast bundled with static deployments (no API): copy of data/live_cache/live.json.
+const SNAPSHOT_URL = '/demo/live.json';
+
+async function fetchJson(url, opts) {
+  const r = await fetch(url, opts);
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json(); // throws on an HTML fallback page, e.g. a static host's 404
+}
 
 function useLiveData() {
   const [status, setStatus] = useState(null);
@@ -20,22 +28,32 @@ function useLiveData() {
     let alive = true, timer;
     const poll = async () => {
       try {
-        const s = await (await fetch('/api/live/status', { cache: 'no-store' })).json();
+        const s = await fetchJson('/api/live/status', { cache: 'no-store' });
         if (!alive) return;
         setStatus(s); setError(null);
         if (s.has_data && s.data_generated_utc !== stamp) {
-          const raw = await (await fetch('/api/live/data', { cache: 'no-store' })).json();
+          const raw = await fetchJson('/api/live/data', { cache: 'no-store' });
           if (!alive) return;
           setLive(indexLive(raw)); setStamp(s.data_generated_utc);
         }
         timer = setTimeout(poll, s.state === 'building' ? 2000 : 60000);
       } catch {
         if (!alive) return;
+        if (stamp === null) {
+          // No API (static hosting): show the bundled snapshot instead of an "offline" screen.
+          try {
+            const raw = await fetchJson(SNAPSHOT_URL);
+            if (!alive) return;
+            setLive(indexLive(raw)); setStatus({ state: 'snapshot' }); setError(null); setStamp('snapshot');
+            return; // stop polling
+          } catch { /* no snapshot either */ }
+        }
+        if (!alive) return;
         setError('offline');
         timer = setTimeout(poll, 5000);
       }
     };
-    poll();
+    if (stamp !== 'snapshot') poll();
     return () => { alive = false; clearTimeout(timer); };
   }, [stamp]);
 
@@ -116,6 +134,8 @@ function GlobalDashboard({ live, countries, status, refresh, tabs }) {
   const selectedCell = selection?.kind === 'cell' ? selection.i : null;
   const horizons = Object.entries(v.by_horizon);
   const building = status?.state === 'building';
+  const snapshot = status?.state === 'snapshot';
+  const updated = new Date(live.generated_utc).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 
   return (
     <div className="flex h-screen flex-col">
@@ -125,9 +145,10 @@ function GlobalDashboard({ live, countries, status, refresh, tabs }) {
           <span className="hidden text-[var(--color-muted)] xl:inline">
             {live.nCells.toLocaleString('en-US')} land cells · {live.sources.firms_detections.toLocaleString('en-US')} VIIRS detections
           </span>
-          <span className={`status-indicator ${building || live.sources.weather_stale ? 'status-degraded' : 'status-live'}`}>
+          <span className={`status-indicator ${building || snapshot || live.sources.weather_stale ? 'status-degraded' : 'status-live'}`}>
             {building ? `Refreshing ${Math.round(status.progress * 100)}%`
-              : `Live · updated ${new Date(live.generated_utc).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}${live.sources.weather_stale ? ' · weather stale' : ''}`}
+              : snapshot ? `Saved snapshot · ${updated}`
+              : `Live · updated ${updated}${live.sources.weather_stale ? ' · weather stale' : ''}`}
           </span>
         </div>
       </header>
@@ -214,9 +235,15 @@ function GlobalDashboard({ live, countries, status, refresh, tabs }) {
               FIRMS also detects persistent industrial heat (gas flares, volcanoes). Past-day weather is analysis, not the forecast available then.
             </p>
             {status?.error && !building && <p className="mt-2 text-[10px] text-[#e6a167]">Last refresh failed: {status.error}</p>}
-            <button className="btn-scientific mt-3 w-full disabled:opacity-50" disabled={building} onClick={refresh}>
-              {building ? status.message : '↻ Refresh live data'}
-            </button>
+            {snapshot ? (
+              <p className="mt-2 text-[10px] leading-snug text-[#e6a167]">
+                Static demo: this is a saved forecast from {updated}. Run the model API locally for live updates.
+              </p>
+            ) : (
+              <button className="btn-scientific mt-3 w-full disabled:opacity-50" disabled={building} onClick={refresh}>
+                {building ? status.message : '↻ Refresh live data'}
+              </button>
+            )}
           </Section>
         </aside>
 

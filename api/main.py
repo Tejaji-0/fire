@@ -225,6 +225,15 @@ def whatif(req: WhatIfRequest) -> dict:
     }
 
 
+# Serve the built web app (web/dist) from the same origin when it exists, so a single
+# deployment hosts both the UI and the API. Mounted last so /api/* routes take priority.
+WEB_DIST = ROOT / "web" / "dist"
+if WEB_DIST.is_dir():
+    from fastapi.staticfiles import StaticFiles
+
+    app.mount("/", StaticFiles(directory=WEB_DIST, html=True), name="web")
+
+
 if __name__ == "__main__":
     import uvicorn
 

@@ -10,6 +10,25 @@ const WMO = {
 };
 const COMPASS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
 
+// Same request and response shape as the API's /api/live/weather (api/live_global.py current_weather).
+const CURRENT_VARS = ['temperature_2m', 'relative_humidity_2m', 'apparent_temperature', 'precipitation', 'weather_code',
+  'cloud_cover', 'wind_speed_10m', 'wind_direction_10m', 'wind_gusts_10m', 'vapour_pressure_deficit', 'is_day'];
+
+async function openMeteoDirect(lat, lon) {
+  const la = Math.round(lat * 100) / 100, lo = Math.round(lon * 100) / 100;
+  const q = new URLSearchParams({
+    latitude: la, longitude: lo, current: CURRENT_VARS.join(','),
+    daily: 'temperature_2m_max,relative_humidity_2m_min,wind_speed_10m_max,precipitation_sum',
+    forecast_days: 1, timezone: 'auto', wind_speed_unit: 'kmh',
+  });
+  const r = await fetch(`https://api.open-meteo.com/v1/forecast?${q}`);
+  if (r.status === 429) throw new Error('Open-Meteo rate limit reached; try again in a minute.');
+  if (!r.ok) throw new Error(`Weather service error (HTTP ${r.status}).`);
+  const j = await r.json();
+  const today = Object.fromEntries(Object.entries(j.daily).filter(([k]) => k !== 'time').map(([k, v]) => [k, v[0]]));
+  return { lat: la, lon: lo, timezone: j.timezone, elevation_m: j.elevation, current: j.current, units: j.current_units, today, stale: false };
+}
+
 /** Clicked fire hotspot: satellite detection details + live weather at that exact point. */
 export function FirePanel({ live, fire, day, onOpenCell, onClose }) {
   const [wx, setWx] = useState(null);
@@ -27,8 +46,9 @@ export function FirePanel({ live, fire, day, onOpenCell, onClose }) {
         if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || `Weather request failed (HTTP ${r.status}).`);
         return r.json();
       })
+      .catch(() => openMeteoDirect(fire.lat, fire.lng)) // static hosting: no API, ask Open-Meteo from the browser
       .then(j => alive && setWx(j))
-      .catch(e => alive && setErr(e instanceof TypeError ? 'Lost connection to the demo API. Is it still running?' : e.message));
+      .catch(e => alive && setErr(e instanceof TypeError ? 'Couldn’t reach the weather service. Check the connection and retry.' : e.message));
     return () => { alive = false; };
   }, [fire.lat, fire.lng, attempt]);
 

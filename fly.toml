@@ -1,0 +1,25 @@
+# Fly.io config for the combined web app + model API (see Dockerfile).
+# Deploy: fly deploy   (first time: fly launch --copy-config --no-deploy)
+app = "wildfire-hsi-demo"
+primary_region = "sjc"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"   # stop when idle to save cost
+  auto_start_machines = true    # wake on the next request (~10-20 s cold start)
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    grace_period = "30s"
+    interval = "30s"
+    timeout = "10s"
+    method = "GET"
+    path = "/api/health"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "2gb"

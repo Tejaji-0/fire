@@ -1,0 +1,12 @@
+# Allow-list: send only what the Dockerfile copies (keeps the build context small).
+*
+!api/
+!web/
+!requirements-api.txt
+!artifacts/multimodal_demo_v1/
+!data/processed/multimodal_demo_v1/cohort_2023.parquet
+!data/reference/natural_earth/
+!data/live_cache/
+**/node_modules
+**/__pycache__
+web/dist
